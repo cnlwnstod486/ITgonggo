@@ -1,0 +1,4 @@
+scrapling[fetchers]>=0.5
+requests>=2.31
+beautifulsoup4>=4.12
+playwright>=1.49
