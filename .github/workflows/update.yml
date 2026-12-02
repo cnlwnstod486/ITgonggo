@@ -1,0 +1,48 @@
+name: 채용공고 자동 업데이트
+
+on:
+  schedule:
+    # 07:00 / 19:00 KST = 22:00 / 10:00 UTC
+    - cron: "0 22,10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: job-postings-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r updater/requirements.txt
+          python -m playwright install chromium --with-deps
+
+      - name: Run collector
+        run: python updater/collect.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "변경 없음 — 커밋하지 않습니다."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "자동 업데이트: $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST 수집분"
+            git push
+          fi
