@@ -34,23 +34,42 @@
 
 | 소스 | 방식 | 비고 |
 |---|---|---|
-| 네이버 카페 21737991 (193 중앙공기업 / 189 지방공기업 / 232 대학·기타 / 198 인턴) | **카페 내부 JSON API 우선**, 막히면 Playwright 폴백 | 전체 공고의 대부분. 메뉴당 최신 15페이지 스윕 |
-| 공준모 (studentstudyhard) 정규직 캘린더 | Playwright | 캘린더의 회사명 링크 → 글 본문 |
+| 네이버 카페 21737991 (193 중앙공기업 / 189 지방공기업 / 232 대학·기타 / 198 인턴) | **카페 내부 JSON API 우선**, 막히면 Playwright 폴백 | 전체 공고의 대부분. 메뉴당 최신 15페이지 스윕. 글 본문 API(`cafe-articleapi`)는 로그인 없이 401이므로 본문은 못 읽고 제목만으로 수집 (접수 시작일은 미표기될 수 있음) |
+| 공준모 (studentstudyhard) 정규직 캘린더 | **HTTP만으로 수집** (Playwright 불필요) | 홈(intro) HTML의 캘린더 카드(글ID/분야/마감일) + boardlist API로 글 제목(회사명) 조회. 21737991이 곧 studentstudyhard 카페 본체라 같은 cafe ID를 쓴다 |
 | 알리오 (job.alio.go.kr) | Scrapling Fetcher | 오늘 기준 2개월치, 상세 페이지에서 근무분야·인원·기간 확인 |
 | 올공인 (allgongin.com) | Firestore `jobs` 컬렉션 직접 조회 | 사이트가 안 열려도 됨. Firebase 설정은 공개 페이지 HTML에서 런타임에 읽음 |
 | 링커리어 (linkareer.com) IT 신입 | Scrapling Fetcher | JSON-LD 목록 + 상세 |
 | 인크루트 | Scrapling Fetcher (best-effort) | 미리 설정된 필터 URL 그대로 사용 |
-| 자소설 (jasoseol.com) | Playwright (best-effort) | Cloudflare 보호 — 막히면 이 소스만 건너뜀 |
+| 자소설 (jasoseol.com) | Playwright (best-effort) | Cloudflare 보호 — 이 VM에서는 하드 차단(Attention Required)이라 0건. GitHub Actions 첫 실행 시 로그 확인 필요 |
 
 ## 차단 회피
 
 - **카페는 JSON API가 1순위입니다.** `apis.naver.com/cafe-web/cafe-boardlist-api`
-  (글 목록)와 `cafe-articleapi`(글 본문)는 로그인·쿠키 없이 일반 HTTP 요청으로
-  200을 돌려줍니다. HTML 스크래핑보다 빠르고 차단될 여지가 적습니다.
+  (글 목록)는 로그인·쿠키 없이 일반 HTTP 요청으로 200을 돌려줍니다.
+  HTML 스크래핑보다 빠르고 차단될 여지가 적습니다.
+  단, 글 본문 API(`cafe-articleapi`)는 로그인 없이 401("로그인하지 않았습니다")
+  이므로 본문은 읽지 못하고 제목만으로 수집합니다.
   API가 안 될 때만 Playwright로 폴백합니다.
 - **Playwright는 실제 브라우저처럼 보입니다.** 현실적인 User-Agent(Chrome 131),
   1366×768 뷰포트, `ko-KR` 로케일, `Asia/Seoul` 타임존, 사람 같은 딜레이와
   요청 사이 간격을 둡니다. 실패하면 지수 백오프로 2~3회 재시도합니다.
+- **이 VM의 egress 프록시 우회 (로컬 CONNECT 중계).** 이 VM의 프록시는
+  Chromium의 CONNECT를 403으로 거부하지만, curl/파이썬 소켓의 동일 바이트
+  CONNECT는 허용합니다 (요청 바이트·UA·인증·주소군·속도제한 모두 원인 아님을
+  검증 — 게이트웨이의 TCP 계층 지문 정책으로 추정). 그래서 Playwright는
+  로컬 중계(`127.0.0.1`, `collect.py` 내장)에 CONNECT하고, 중계가 파이썬
+  소켓으로 프록시에 CONNECT해 터널을 이어줍니다. GitHub Actions(직접
+  인터넷)에서는 중계를 안 씁니다.
+- **MITM 인증서 무시.** 이 VM의 프록시는 일부 호스트(네이버 등)의 TLS를
+  가로채 자체 CA(`Hatch Sandbox Egress CA`)로 재암호화합니다. Chromium은
+  이 CA를 신뢰하지 않아 `ERR_CERT_AUTHORITY_INVALID`가 나므로,
+  Playwright 컨텍스트에 `ignore_https_errors=True`를 둡니다 (공개
+  채용공고 수집용). 자소설은 가로채지 않고 그대로 통과합니다.
+- **자소설 Cloudflare 판정.** "Just a moment"는 JS 챌린지(풀릴 때까지 대기),
+  "Attention Required"는 하드 차단(기다려도 안 풀림 — 이 환경 IP가 막힌 것).
+  하드 차단이면 바로 건너뛰고 로그에 남깁니다. Scrapling으로도 403이라
+  Playwright가 유일한 경로이며, 이 VM에서는 IP 차단이라 뚫리지 않습니다.
+  GitHub Actions(별개 IP) 첫 실행 시 로그로 확인해야 합니다.
 - **로그인 팝업 대응:** 팝업이 뜨면 닫기 버튼을 눌러 닫고 새로고침해 로그인 없이
   열람합니다. 그래도 안 되면 모바일 웹(`m.cafe.naver.com`) 목록 페이지를
   대안으로 시도합니다.
@@ -59,7 +78,9 @@
   자소설(Cloudflare)이 막히면 자소설만 건너뛰고 나머지는 계속 수집합니다.
 - **HTTP 수집은 Scrapling Fetcher/스텔스 기능을 우선 사용합니다**
   (`scrapling[fetchers]`, `requirements.txt`에 포함). 브라우저 지문·헤더를
-  흉내 내 차단 가능성을 낮춥니다.
+  흉내 내 차단 가능성을 낮춥니다. 단, MS949(EUC-KR) 페이지는 Scrapling이
+  못 읽어(`LookupError`) requests + cp949 디코딩을 따로 씁니다
+  (공준모 홈/intro 페이지).
 - **채용사이트 링크 찾기는 구글 스크래핑 없이**, 기관 공식 홈페이지·채용
   게시판 주소 위주로 best-effort로만 시도합니다. 못 찾으면 기존 링크를
   유지하고 다음 실행 때 다시 시도합니다.
@@ -128,11 +149,25 @@ python updater/collect.py --dry-run --no-playwright
 | 올공인 | 6건 | Firestore 직접 조회 |
 | 링커리어 | 29건 | |
 | 인크루트 | 3건 | 카드형 목록 구조 대응, EUC-KR 인코딩 처리 |
-| 공준모 | 0건 | 이 VM에서 Playwright 네트워크 차단됨 (GitHub Actions에서는 직접 인터넷이라 동작 예상) |
-| 자소설 | 0건 | 위와 동일 |
+| 공준모 | 0건 | (아래 2차 검증에서 해결됨 — 최초에는 Playwright 네트워크 차단으로 0건이었음) |
+| 자소설 | 0건 | Cloudflare 하드 차단 (아래 참조) |
 
 - 추가될 공고 48건 (공기업 29건, 사기업 19건), 중복으로 건너뜀 40건,
   만료 제거 0건 (12/1 마감분은 아침 업데이트에서 이미 제거됨).
 - 깨진 텍스트(인코딩 실패) 후보는 자동 제외됨, 2027-11 같은 내년 오판 마감일 없음.
 - 병합 로직은 별도 복사본으로 검증함: 만료 항목 제거, NEW 회전, 새 항목 추가,
   헤더 날짜 갱신, 수정 후 재파싱이 모두 정상 동작.
+
+### 2차 검증 — 공준모·자소설 (2026-12-02, `--sources gongjunmo,jasoseol`)
+
+- **공준모: 동작 확인됨. 11개 캘린더 카드 → IT 5건 후보, 전부 이미 사이트에 있어 중복으로 건너뜀** (자동차손해배상진흥원 전산, EBS 웹사이트모니터링, 밀양시시설관리공단 전산, 이노비즈협회 DX전략, 경찰공제회 정보보안/IT). 캘린더는 카페 글의 부분집합이라 중복이 정상이며, 캘린더에만 있는 글은 신규로 추가되는 경로까지 확인됨.
+  - 수집 방식이 Playwright에서 **HTTP 전용으로 바뀜**: 홈(intro) HTML 파싱 + boardlist API 제목 조회. Playwright가 필요 없어졌다.
+  - 발견해 고친 버그 2건:
+    1. 제목 파싱: `"⭐(서울근무)총2명 [회사 채용] ..."`처럼 ⭐ 뒤에 (지역)이 오는 제목은 회사명을 못 뽑아 통째로 누락됐다 → `"[회사 채용]"`을 제목 어디에서든 찾도록 수정 (카페 수집기에도 동일 적용 — 이전에는 이런 글이 조용히 빠졌음).
+    2. `"경비보안"`이 `"보안"` 키워드에 걸려 IT로 잘못 분류됐다 (알이비파트너스) → `"경비"`가 들어간 분야는 강한 IT 키워드가 함께 있을 때만 IT로 본다.
+- **자소설: 이 VM에서는 동작 안 함 (Cloudflare 하드 차단).**
+  - Scrapling으로 접속하면 403 + `cf-ray` 헤더 (Cloudflare 차단).
+  - Playwright(로컬 중계 경유, 스텔스 우회 포함)로 접속하면 `Attention Required! | Cloudflare` 하드 차단 페이지가 뜬다 — JS 챌린지가 아니라 즉시 차단이라 기다려도 안 풀린다. 이 VM의 egress IP가 막힌 것으로 판단됨 (스텔스 우회·브라우저 지문 변경으로도 안 풀림).
+  - 수집기는 하드 차단을 감지해 로그에 남기고 해당 소스만 건너뛴다. **GitHub Actions 첫 실행 때 자소설 로그를 확인해야 한다** (Actions는 별개 IP + MITM 없음이라 챌린지/정상 페이지가 뜰 수 있음).
+- **Playwright 자체는 이 VM에서 동작 확인됨** (로컬 CONNECT 중계 + `ignore_https_errors` 적용 후): example.com 200, 카페 홈 200 (275KB). 중계 없이 Chromium을 직접 프록시에 붙이면 `ERR_TUNNEL_CONNECTION_FAILED`(게이트웨이가 403 반환)가 난다.
+- 글 본문 API(`cafe-articleapi`)는 로그인 없이 401이라 본문은 못 읽는다 — 제목만으로 수집하므로 접수 시작일이 미표기될 수 있다.

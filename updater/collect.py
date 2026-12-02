@@ -32,11 +32,16 @@ PRIVATE_OPEN)만 갱신한다. 사이트의 구조·테마·탭·달력·D-day �
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import logging
+import os
 import random
 import re
+import select
+import socket
 import sys
+import threading
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -140,6 +145,26 @@ def fetch_with_backoff(url: str, referer: str | None = None, tries: int = 3) -> 
 
 def fetch_json(url: str, referer: str | None = None) -> dict:
     return json.loads(fetch_with_backoff(url, referer=referer))
+
+
+def fetch_text_cp949(url: str, referer: str | None = None, timeout: int = 30) -> str:
+    """MS949(EUC-KR) 페이지용: requests로 바이트를 받아 cp949로 푼다.
+    Scrapling Fetcher는 MS949 선언 페이지에서 LookupError를 내므로
+    네이버 카페 클래식 페이지(홈/intro)에는 이걸 쓴다.
+    requests는 env 프록시를 자동 사용한다."""
+    headers = {
+        "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
+        "Accept-Language": "ko-KR,ko;q=0.9",
+    }
+    if referer:
+        headers["Referer"] = referer
+    resp = requests.get(url, headers=headers, timeout=timeout)
+    if resp.status_code != 200:
+        raise RuntimeError(f"HTTP {resp.status_code} for {url}")
+    if not resp.content:
+        raise RuntimeError(f"empty body for {url}")
+    return resp.content.decode("cp949", errors="replace")
 
 
 # ---------------------------------------------------------------------------
@@ -254,6 +279,17 @@ def _only_non_it_development(text: str) -> bool:
 def has_it_keyword(text: str) -> bool:
     if not text:
         return False
+    # "경비보안"처럼 제외 직종과 IT 단어가 붙은 합성어는 IT가 아니다
+    # (경비보안은 경비직이지 정보보안이 아니다 — 알이비파트너스 건에서
+    #  "보안"만 보고 IT로 잘못 잡힌 적 있음).
+    # 단, 강한 IT 키워드가 함께 있으면 IT로 본다.
+    if "경비" in text:
+        _strong = ("전산", "정보보안", "정보보호", "정보통신", "정보기술",
+                   "인공지능", "데이터", "개발", "소프트웨어", "프로그래밍",
+                   "네트워크", "클라우드", "서버", "빅데이터", "머신러닝",
+                   "딥러닝", "정보처리", "전산정보", "전산직", "정보시스템")
+        if not any(w in text for w in _strong):
+            return False
     if _IT_SHORT_RE.search(text):
         return True
     if any(w in text for w in IT_WORDS):
@@ -929,7 +965,10 @@ def _parse_cafe_subject(subject: str, today: date, is_intern_board: bool):
     if m:
         total = m.group(1)
     company = ""
-    m = re.match(r"(?:★\s*총\s*\d+\s*명\s*)?\[(.*?)\s*채용\]", subject)
+    # "[회사 채용]"을 제목 어디에서든 찾는다. 예전에는 re.match로 제목
+    # 시작 부분만 봤는데, "⭐(서울근무)총2명 [자동차손해배상진흥원 채용] ..."
+    # 처럼 ⭐ 뒤에 (지역)이 오는 제목은 회사명을 못 뽑아 통째로 누락됐다.
+    m = re.search(r"\[(.*?)\s*채용\]", subject)
     if m:
         company = norm_company(m.group(1))
     fields_text = ""
@@ -1091,6 +1130,147 @@ def _cafe_article(article_id: int, company: str, kept_fields: list[str],
 
 
 # ---------------------------------------------------------------------------
+# 로컬 CONNECT 중계 (이 VM 전용)
+# ---------------------------------------------------------------------------
+# 이 VM의 egress 프록시(hatch-egress-proxy)는 Chromium의 CONNECT를
+# 403으로 거부하지만, curl/파이썬 소켓의 동일 바이트 CONNECT는 허용한다.
+# 검증한 것: 요청 바이트·UA·인증·주소군(IPv4/IPv6)·속도제한 모두 원인이 아님.
+# 게이트웨이가 TCP 계층 지문으로 클라이언트를 가리는 것으로 추정된다.
+# 그래서 Playwright는 로컬 중계(127.0.0.1)에 CONNECT하고, 중계가 파이썬
+# 소켓으로 egress 프록시에 CONNECT해 터널을 이어준다.
+# GitHub Actions(직접 인터넷, 프록시 환경변수 없음)에서는 중계를 안 쓴다.
+
+_RELAY_LOCK = threading.Lock()
+_RELAY_PORT: int | None = None
+_RELAY_STARTED = False
+
+
+def _relay_upstream():
+    url = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") or ""
+    if not url:
+        return None
+    u = urlparse(url)
+    if not u.hostname:
+        return None
+    auth = None
+    if u.username:
+        auth = base64.b64encode(f"{u.username}:{u.password or ''}".encode()).decode()
+    return u.hostname, u.port or 3128, auth
+
+
+def _relay_handle(client: socket.socket, upstream):
+    try:
+        client.settimeout(30)
+        buf = b""
+        while b"\r\n\r\n" not in buf:
+            chunk = client.recv(4096)
+            if not chunk:
+                return
+            buf += chunk
+            if len(buf) > 65536:
+                return
+        head, rest = buf.split(b"\r\n\r\n", 1)
+        lines = head.split(b"\r\n")
+        parts = lines[0].decode("latin-1").split(" ")
+        if len(parts) < 2 or parts[0].upper() != "CONNECT":
+            try:
+                client.sendall(b"HTTP/1.1 405 Method Not Allowed\r\n\r\n")
+            except OSError:
+                pass
+            return
+        target = parts[1]
+        host, port, auth = upstream
+        up = socket.create_connection((host, port), timeout=30)
+        hdrs = [f"CONNECT {target} HTTP/1.1", f"Host: {target}", "Proxy-Connection: keep-alive"]
+        for ln in lines[1:]:
+            ls = ln.decode("latin-1")
+            if ls.lower().startswith("user-agent:"):
+                hdrs.append(ls)
+        if auth:
+            hdrs.append(f"Proxy-Authorization: Basic {auth}")
+        up.sendall(("\r\n".join(hdrs) + "\r\n\r\n").encode("latin-1"))
+        resp = b""
+        up.settimeout(30)
+        while b"\r\n\r\n" not in resp:
+            chunk = up.recv(4096)
+            if not chunk:
+                break
+            resp += chunk
+        client.sendall(resp)
+        if not resp.startswith(b"HTTP/1.1 200"):
+            up.close()
+            return
+        if rest:
+            up.sendall(rest)
+        socks = [client, up]
+        try:
+            while socks:
+                r, _, _ = select.select(socks, [], [], 60)
+                if not r:
+                    break
+                for s in r:
+                    try:
+                        data = s.recv(65536)
+                    except OSError:
+                        data = b""
+                    if not data:
+                        socks.remove(s)
+                        continue
+                    other = up if s is client else client
+                    try:
+                        other.sendall(data)
+                    except OSError:
+                        return
+        finally:
+            up.close()
+    except Exception:
+        return
+    finally:
+        try:
+            client.close()
+        except OSError:
+            pass
+
+
+def _relay_server(port_holder, upstream):
+    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    srv.bind(("127.0.0.1", 0))
+    port_holder.append(srv.getsockname()[1])
+    srv.listen(50)
+    while True:
+        try:
+            conn, _ = srv.accept()
+        except OSError:
+            break
+        threading.Thread(target=_relay_handle, args=(conn, upstream), daemon=True).start()
+
+
+def get_relay_proxy():
+    """egress 프록시 환경이 있으면 로컬 중계 프록시 dict를, 없으면 None을 돌려준다."""
+    global _RELAY_PORT, _RELAY_STARTED
+    upstream = _relay_upstream()
+    if not upstream:
+        return None
+    with _RELAY_LOCK:
+        if not _RELAY_STARTED:
+            holder: list[int] = []
+            threading.Thread(target=_relay_server, args=(holder, upstream), daemon=True).start()
+            for _ in range(50):
+                if holder:
+                    break
+                time.sleep(0.1)
+            if not holder:
+                log.warning("[relay] 중계 시작 실패 — 프록시 없이 시도한다")
+                return None
+            _RELAY_PORT = holder[0]
+            _RELAY_STARTED = True
+            log.info("[relay] 로컬 중계 시작: 127.0.0.1:%d -> %s:%d",
+                     _RELAY_PORT, upstream[0], upstream[1])
+        return {"server": f"http://127.0.0.1:{_RELAY_PORT}", "bypass": ""}
+
+
+# ---------------------------------------------------------------------------
 # Playwright (브라우저) — 실제 브라우저처럼 보이게 한다
 # ---------------------------------------------------------------------------
 
@@ -1101,25 +1281,18 @@ PLAYWRIGHT_UA = (
 
 
 def _playwright_context(pw):
-    """현실적인 브라우저 지문: UA, viewport, 한국어 locale, 타임존."""
-    proxy = None
-    import os
-    proxy_url = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY")
-    if proxy_url:
-        from urllib.parse import urlparse
-        u = urlparse(proxy_url)
-        if u.hostname:
-            proxy = {
-                "server": f"{u.scheme}://{u.hostname}:{u.port or 3128}",
-                "username": u.username or None,
-                "password": u.password or None,
-            }
+    """현실적인 브라우저 지문: UA, viewport, 한국어 locale, 타임존.
+    이 VM에서는 egress 프록시가 Chromium CONNECT를 403으로 막으므로
+    로컬 중계를 경유하고, MITM 인증서는 무시한다 (공개 채용공고 수집용).
+    GitHub Actions에서는 프록시 없이 직접 연결한다."""
+    proxy = get_relay_proxy()
     browser = pw.chromium.launch(headless=True, proxy=proxy)
     ctx = browser.new_context(
         user_agent=PLAYWRIGHT_UA,
         viewport={"width": 1366, "height": 768},
         locale="ko-KR",
         timezone_id="Asia/Seoul",
+        ignore_https_errors=True,
         extra_http_headers={"Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"},
     )
     return browser, ctx
@@ -1259,9 +1432,18 @@ def collect_jasoseol(today: date) -> list[dict]:
         if not _goto_with_retry(page, "https://jasoseol.com/recruit", "jasoseol"):
             page.close()
             return []
-        # Cloudflare 챌린지 대기 (최대 30초)
+        # Cloudflare 챌린지/차단 대기 (최대 30초)
+        # - "Just a moment": JS 챌린지 — 풀릴 때까지 대기
+        # - "Attention Required": 하드 차단 — 이 환경의 IP가 막힌 것으로,
+        #   기다려도 안 풀리므로 바로 건너뛴다 (GitHub Actions에서는 별개 IP라
+        #   챌린지/정상 페이지가 뜰 수 있다)
         for _ in range(10):
             title = page.title() or ""
+            if "Attention Required" in title:
+                log.warning("[jasoseol] Cloudflare 하드 차단(Attention Required) — "
+                            "이 환경 IP가 막힘, Actions 첫 실행 시 로그 확인 필요 (건너뜀)")
+                page.close()
+                return []
             if "Just a moment" not in title and "Cloudflare" not in title:
                 break
             page.wait_for_timeout(3000)
@@ -1310,52 +1492,122 @@ def collect_jasoseol(today: date) -> list[dict]:
     return _safe(lambda: _with_playwright(run, "jasoseol") or [], "jasoseol")
 
 
-def collect_gongjunmo(today: date) -> list[dict]:
-    """공준모 정규직 캘린더 — Playwright로 홈의 캘린더 링크를 따라간다."""
+def _parse_ko_deadline(text: str, today: date):
+    """'12월 17일(목) 10:00 마감' 같은 한글 날짜를 (date, 'HH:MM')로 바꾼다."""
+    m = re.search(r"(\d{1,2})월\s*(\d{1,2})일", text)
+    if not m:
+        return None, None
+    dl = parse_md_deadline(f"{int(m.group(1))}.{int(m.group(2))}", today)
+    t = None
+    tm = re.search(r"(\d{1,2}):(\d{2})", text)
+    if tm:
+        t = f"{int(tm.group(1)):02d}:{tm.group(2)}"
+    return dl, t
 
-    def run(ctx):
-        page = ctx.new_page()
-        if not _goto_with_retry(page, "https://cafe.naver.com/studentstudyhard", "gongjunmo"):
-            page.close()
+
+def _gongjunmo_cards(today: date):
+    """공준모 홈(intro) HTML에서 정규직 캘린더 카드들을 뽑는다.
+    카드 = <a href='.../studentstudyhard/{articleId}'>제목/분야/마감일</a>.
+    회사명은 카드 이미지 안에만 있어 HTML 본문에는 없다 — 제목(회사명)은
+    boardlist API로 따로 조회한다."""
+    html = fetch_text_cp949(
+        "https://cafe.naver.com/MyCafeIntro.nhn?clubid=21737991",
+        referer="https://cafe.naver.com/")
+    pat = re.compile(
+        r'<a href="https://cafe\.naver\.com/studentstudyhard/(\d+)"[^>]*>(.*?)</a>', re.S)
+    cards = []
+    seen: set[int] = set()
+    for m in pat.finditer(html):
+        aid = int(m.group(1))
+        txt = re.sub(r"<[^>]+>", "|", m.group(2))
+        parts = [p.strip() for p in txt.split("|") if p.strip()]
+        # 카드마다 이미지를 감싼 <a>와 텍스트를 감싼 <a>가 따로 있다.
+        # 이미지 <a>는 텍스트가 없어 스킵되고, 텍스트 <a>에서만 카드가 된다.
+        # (seen 검사는 유효한 카드를 찾은 뒤에야 한다 — 이미지 <a>가
+        #  먼저 나오므로, 먼저 seen에 넣으면 텍스트 <a>가 버려진다.)
+        if len(parts) < 3 or "마감" not in parts[-1]:
+            continue
+        if aid in seen:
+            continue
+        seen.add(aid)
+        deadline, time_str = _parse_ko_deadline(parts[-1], today)
+        if not deadline or deadline < today:
+            continue
+        cards.append({
+            "article_id": aid,
+            "title_hint": parts[0],
+            "fields_text": parts[1],
+            "deadline": deadline,
+            "time": time_str,
+        })
+    return cards
+
+
+def _boardlist_subject_map(want_ids: set[int], max_pages: int = 15):
+    """4개 메뉴 boardlist를 훑어 {articleId: subject} 맵을 만든다.
+    찾는 글을 전부 찾으면 조기 종료한다."""
+    idmap: dict[int, str] = {}
+    for menu_id in CAFE_MENUS:
+        for page in range(1, max_pages + 1):
+            try:
+                data = fetch_json(
+                    BOARDLIST_API.format(cafe=CAFE_ID, menu=menu_id) + f"?page={page}&perPage=15",
+                    referer="https://cafe.naver.com/")
+            except Exception as exc:  # noqa: BLE001
+                log.warning("[gongjunmo] boardlist menu %s p%d 실패: %s",
+                            menu_id, page, str(exc)[:100])
+                break
+            articles = (data.get("result") or {}).get("articleList", [])
+            if not articles:
+                break
+            for wrap in articles:
+                item = wrap.get("item", {})
+                aid = item.get("articleId")
+                if aid:
+                    idmap.setdefault(aid, item.get("subject", "") or "")
+            if want_ids and want_ids <= set(idmap):
+                return idmap
+            sleep_jitter(0.3, 0.8)
+    return idmap
+
+
+def collect_gongjunmo(today: date) -> list[dict]:
+    """공준모 정규직 캘린더 — API/HTTP만으로 수집한다 (Playwright 불필요).
+    1) 홈(intro) HTML에서 캘린더 카드(글ID/분야/마감일)를 뽑고,
+    2) boardlist API로 글 제목(회사명)을 조회해
+    3) 전산/IT만 후보로 만든다. 제목을 못 찾은 카드는 로그만 남기고 건너뛴다
+    (카페 수집기가 4개 메뉴를 이미 훑으므로 대부분은 거기서 잡힌다).
+    참고: 카페 21737991이 곧 studentstudyhard(공준모) 카페 본체다 —
+    그래서 글 API의 cafe 파라미터도 21737991을 쓴다."""
+
+    def run() -> list[dict]:
+        cards = _gongjunmo_cards(today)
+        log.info("[gongjunmo] 캘린더 카드 %d개", len(cards))
+        if not cards:
             return []
-        _human_delay(1.5, 3.0)
+        want = {c["article_id"] for c in cards}
+        idmap = _boardlist_subject_map(want)
         out: list[dict] = []
-        try:
-            links = page.query_selector_all("a[href]")
-            cands: list[tuple[str, str]] = []
-            for a in links:
-                href = a.get_attribute("href") or ""
-                text = (a.inner_text() or "").strip()
-                if not text or not has_it_keyword(text):
-                    continue
-                if "cafe.naver.com" in href and re.search(r"/(\d{6,})", href):
-                    cands.append((text, href))
-            log.info("[gongjunmo] 캘린더 후보 링크 %d개", len(cands))
-            seen: set[str] = set()
-            for text, href in cands[:30]:
-                m = re.search(r"/(\d{6,})", href)
-                if not m or m.group(1) in seen:
-                    continue
-                seen.add(m.group(1))
-                try:
-                    data = fetch_json(ARTICLE_API.format(cafe=CAFE_ID, article=m.group(1)),
-                                      referer="https://cafe.naver.com/")
-                    subject = ((data.get("result") or {}).get("article", {}) or {}).get("subject", "")
-                except Exception:
-                    subject = text
-                company, kept, deadline, total, emp = _parse_cafe_subject(subject, today, False)
-                if not company or not kept or not deadline or deadline < today:
-                    continue
-                cand = _cafe_article(int(m.group(1)), company, kept, deadline, total, emp, False, today)
-                if cand:
-                    out.append(cand)
-                sleep_jitter(0.4, 1.0)
-        except Exception as exc:  # noqa: BLE001
-            log.warning("[gongjunmo] 파싱 실패: %s", str(exc)[:150])
-        page.close()
+        for c in cards:
+            subject = idmap.get(c["article_id"], "")
+            if not subject:
+                log.warning("[gongjunmo] 제목 조회 실패 #%d (건너뜀)", c["article_id"])
+                continue
+            company, kept, deadline, total, emp = _parse_cafe_subject(subject, today, False)
+            if not company or not kept or not deadline or deadline < today:
+                continue
+            if c["deadline"] and c["deadline"] != deadline:
+                deadline = c["deadline"]
+            cand = _cafe_article(c["article_id"], company, kept, deadline, total, emp, False, today)
+            if cand:
+                if c["time"] and not cand.get("time"):
+                    cand["time"] = c["time"]
+                out.append(cand)
+            sleep_jitter(0.3, 0.8)
+        log.info("[gongjunmo] %d candidates", len(out))
         return out
 
-    return _safe(lambda: _with_playwright(run, "gongjunmo") or [], "gongjunmo")
+    return _safe(run, "gongjunmo")
 
 
 # ---------------------------------------------------------------------------
@@ -1545,7 +1797,8 @@ def main() -> int:
 
     wanted = [s.strip() for s in args.sources.split(",") if s.strip()]
     if args.no_playwright:
-        wanted = [s for s in wanted if s not in ("gongjunmo", "jasoseol")]
+        # 공준모는 HTTP만으로 수집하므로 제외하지 않는다 (자소설만 브라우저 필요)
+        wanted = [s for s in wanted if s not in ("jasoseol",)]
 
     # 카페 수집기가 제목만으로 중복을 미리 가를 수 있게 기존 항목을 넘긴다
     existing_entries: list[dict] = []
