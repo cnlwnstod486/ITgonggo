@@ -12,13 +12,13 @@ PRIVATE_OPEN)만 갱신한다. 사이트의 구조·테마·탭·달력·D-day �
   - 링커리어            : JSON-LD(ItemList + JobPosting) 파싱
   - 인크루트            : 프리셋 필터 목록 (best-effort)
   - 네이버 카페 21737991: 내부 JSON API(boardlist/article) 우선, 실패 시 Playwright 폴백
-  - 공준모 정규직 캘린더 : Playwright만 가능 (best-effort)
+  - 공준모 정규직 캘린더 : HTTP만으로 수집 (best-effort)
   - 자소설              : Playwright만 가능, Cloudflare에 막히면 건너뜀 (best-effort)
 
 원칙:
   - 채용인원은 절대 추정하지 않는다. 공고문에 직무별 인원이 없으면 "미표기"로 둔다.
     (공고 전체 인원만 알면 "미표기 (공고 전체 N명)" 형태로 둔다.)
-  - 한국도로공사 AI전문가 2명(비정규직, 알리오 idx=307196)은 절대 다시 추가하지 않는다.
+  - 알리오 idx=307196 공고는 제외한다 (사용자 지정).
   - 마감 지난 공고는 날짜 기준으로 제거한다 (마감일 당일은 유지).
   - NEW 배지는 이번 실행에서 새로 추가된 공고에만 붙이고, 기존 NEW는 모두 뗀다.
   - 채용사이트 링크는 구글 스크래핑 없이 best-effort로만 찾고,
@@ -45,14 +45,14 @@ import threading
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse
 
 try:
     from zoneinfo import ZoneInfo
 except ImportError:  # pragma: no cover
     from backports.zoneinfo import ZoneInfo  # type: ignore
 
-import requests  # noqa: F401  (kept as a fallback import; fetching goes through Scrapling)
+import requests
 from bs4 import BeautifulSoup
 
 try:
@@ -148,10 +148,8 @@ def fetch_json(url: str, referer: str | None = None) -> dict:
 
 
 def fetch_text_cp949(url: str, referer: str | None = None, timeout: int = 30) -> str:
-    """MS949(EUC-KR) 페이지용: requests로 바이트를 받아 cp949로 푼다.
-    Scrapling Fetcher는 MS949 선언 페이지에서 LookupError를 내므로
-    네이버 카페 클래식 페이지(홈/intro)에는 이걸 쓴다.
-    requests는 env 프록시를 자동 사용한다."""
+    """MS949(EUC-KR) 페이지용: Scrapling Fetcher는 MS949 선언 페이지에서
+    LookupError를 내므로 requests로 바이트를 받아 cp949로 푼다."""
     headers = {
         "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
@@ -258,8 +256,7 @@ _IT_SHORT_RE = re.compile(
 )
 
 
-# "개발"이 비IT 분야와 결합된 합성어 (예: 농산물가공개발, 제품개발, 연구개발)
-# — 이런 분야는 IT 판정의 근거가 '개발'뿐일 때 제외한다.
+# "개발"이 비IT 분야와 결합된 합성어는 IT 판정의 근거가 될 수 없다.
 _NON_IT_DEV_PREFIX = re.compile(
     r"(농산물|농산|식품|의약|화장품|제품|신약|바이오|화학|섬유|기계|자동차|"
     r"의약품|가공|건축|토목|조리|제조|생산|의류|가구|금속|플라스틱|고무|"
@@ -280,8 +277,7 @@ def has_it_keyword(text: str) -> bool:
     if not text:
         return False
     # "경비보안"처럼 제외 직종과 IT 단어가 붙은 합성어는 IT가 아니다
-    # (경비보안은 경비직이지 정보보안이 아니다 — 알이비파트너스 건에서
-    #  "보안"만 보고 IT로 잘못 잡힌 적 있음).
+    # (경비보안은 경비직이지 정보보안이 아니다).
     # 단, 강한 IT 키워드가 함께 있으면 IT로 본다.
     if "경비" in text:
         _strong = ("전산", "정보보안", "정보보호", "정보통신", "정보기술",
@@ -575,7 +571,7 @@ def role_keywords(role: str) -> set[str]:
 # _key(중복 식별자), 그 외는 배열 항목 필드와 동일.
 # ---------------------------------------------------------------------------
 
-BANNED_ALIO_IDX = {"307196"}  # 한국도로공사 AI전문가 2명(비정규직) — 사용자 제외 지정
+BANNED_ALIO_IDX = {"307196"}  # 알리오 idx=307196 공고 제외 (사용자 지정)
 CAFE_ID = 21737991
 CAFE_MENUS = {193: "중앙공기업", 189: "지방공기업", 232: "대학/기타기관", 198: "인턴"}
 BOARDLIST_API = "https://apis.naver.com/cafe-web/cafe-boardlist-api/v1/cafes/{cafe}/menus/{menu}/articles"
@@ -669,7 +665,7 @@ def _alio_detail(row: dict, today: date) -> dict | None:
     if not has_it_keyword(hay):
         return None
     # IT 관련 근무분야만 골라낸다. 없으면 제목 괄호 안 분야 → 제목 순으로 찾고,
-    # 그래도 없으면 IT 공고가 아니므로 버린다 ("전산직"으로 임의 지정하지 않음).
+    # 그래도 없으면 버린다.
     it_roles = [f for f in re.split(r"[,/]", fields_raw) if has_it_keyword(f)]
     if not it_roles:
         it_roles = [f for f in re.split(r"[,./]", ncs_raw) if has_it_keyword(f)]
@@ -958,16 +954,13 @@ def collect_incruit(today: date) -> list[dict]:
 
 def _parse_cafe_subject(subject: str, today: date, is_intern_board: bool):
     """제목에서 회사명/분야/마감일/전체인원을 뽑는다.
-    예: '[한국문학번역원 채용] 정규직/무기계약직/계약직/체험형인턴 신입
-         (행정/사업운영/정보기술/...) (~12.15)' / '★총28명 [..] ...'"""
+    예: '[기관명 채용] 정규직/계약직 신입 (정보기술/...) (~12.15)'"""
     total = ""
     m = re.search(r"★?\s*총\s*(\d+)\s*명", subject)
     if m:
         total = m.group(1)
     company = ""
-    # "[회사 채용]"을 제목 어디에서든 찾는다. 예전에는 re.match로 제목
-    # 시작 부분만 봤는데, "⭐(서울근무)총2명 [자동차손해배상진흥원 채용] ..."
-    # 처럼 ⭐ 뒤에 (지역)이 오는 제목은 회사명을 못 뽑아 통째로 누락됐다.
+    # "[회사 채용]"을 제목 어디에서든 찾는다 (⭐ 뒤에 (지역)이 오는 제목도 있음).
     m = re.search(r"\[(.*?)\s*채용\]", subject)
     if m:
         company = norm_company(m.group(1))
@@ -1130,15 +1123,11 @@ def _cafe_article(article_id: int, company: str, kept_fields: list[str],
 
 
 # ---------------------------------------------------------------------------
-# 로컬 CONNECT 중계 (이 VM 전용)
+# 로컬 CONNECT 중계 (프록시 환경 전용)
 # ---------------------------------------------------------------------------
-# 이 VM의 egress 프록시(hatch-egress-proxy)는 Chromium의 CONNECT를
-# 403으로 거부하지만, curl/파이썬 소켓의 동일 바이트 CONNECT는 허용한다.
-# 검증한 것: 요청 바이트·UA·인증·주소군(IPv4/IPv6)·속도제한 모두 원인이 아님.
-# 게이트웨이가 TCP 계층 지문으로 클라이언트를 가리는 것으로 추정된다.
-# 그래서 Playwright는 로컬 중계(127.0.0.1)에 CONNECT하고, 중계가 파이썬
-# 소켓으로 egress 프록시에 CONNECT해 터널을 이어준다.
-# GitHub Actions(직접 인터넷, 프록시 환경변수 없음)에서는 중계를 안 쓴다.
+# 이 환경의 프록시는 Chromium의 CONNECT를 거부하므로, Playwright는 로컬
+# 중계(127.0.0.1)에 CONNECT하고 중계가 프록시에 터널을 이어준다.
+# 프록시가 없는 환경(GitHub Actions)에서는 중계를 안 쓴다.
 
 _RELAY_LOCK = threading.Lock()
 _RELAY_PORT: int | None = None
@@ -1282,9 +1271,8 @@ PLAYWRIGHT_UA = (
 
 def _playwright_context(pw):
     """현실적인 브라우저 지문: UA, viewport, 한국어 locale, 타임존.
-    이 VM에서는 egress 프록시가 Chromium CONNECT를 403으로 막으므로
-    로컬 중계를 경유하고, MITM 인증서는 무시한다 (공개 채용공고 수집용).
-    GitHub Actions에서는 프록시 없이 직접 연결한다."""
+    프록시 환경에서는 로컬 중계를 경유하고 인증서 오류는 무시한다.
+    프록시가 없으면 직접 연결한다."""
     proxy = get_relay_proxy()
     browser = pw.chromium.launch(headless=True, proxy=proxy)
     ctx = browser.new_context(
@@ -1432,16 +1420,12 @@ def collect_jasoseol(today: date) -> list[dict]:
         if not _goto_with_retry(page, "https://jasoseol.com/recruit", "jasoseol"):
             page.close()
             return []
-        # Cloudflare 챌린지/차단 대기 (최대 30초)
-        # - "Just a moment": JS 챌린지 — 풀릴 때까지 대기
-        # - "Attention Required": 하드 차단 — 이 환경의 IP가 막힌 것으로,
-        #   기다려도 안 풀리므로 바로 건너뛴다 (GitHub Actions에서는 별개 IP라
-        #   챌린지/정상 페이지가 뜰 수 있다)
+        # Cloudflare 챌린지/차단 대기 (최대 30초).
+        # "Attention Required"는 하드 차단이라 기다려도 안 풀리므로 바로 건너뛴다.
         for _ in range(10):
             title = page.title() or ""
             if "Attention Required" in title:
-                log.warning("[jasoseol] Cloudflare 하드 차단(Attention Required) — "
-                            "이 환경 IP가 막힘, Actions 첫 실행 시 로그 확인 필요 (건너뜀)")
+                log.warning("[jasoseol] Cloudflare 하드 차단 (건너뜀)")
                 page.close()
                 return []
             if "Just a moment" not in title and "Cloudflare" not in title:
@@ -1572,13 +1556,10 @@ def _boardlist_subject_map(want_ids: set[int], max_pages: int = 15):
 
 
 def collect_gongjunmo(today: date) -> list[dict]:
-    """공준모 정규직 캘린더 — API/HTTP만으로 수집한다 (Playwright 불필요).
-    1) 홈(intro) HTML에서 캘린더 카드(글ID/분야/마감일)를 뽑고,
-    2) boardlist API로 글 제목(회사명)을 조회해
-    3) 전산/IT만 후보로 만든다. 제목을 못 찾은 카드는 로그만 남기고 건너뛴다
-    (카페 수집기가 4개 메뉴를 이미 훑으므로 대부분은 거기서 잡힌다).
-    참고: 카페 21737991이 곧 studentstudyhard(공준모) 카페 본체다 —
-    그래서 글 API의 cafe 파라미터도 21737991을 쓴다."""
+    """공준모 정규직 캘린더 — HTTP만으로 수집한다 (Playwright 불필요).
+    홈 HTML에서 캘린더 카드를 뽑고, boardlist API로 글 제목을 조회해
+    전산/IT만 후보로 만든다. 제목을 못 찾은 카드는 건너뛴다.
+    (카페 21737991이 곧 studentstudyhard 카페 본체라 글 API에도 같은 ID를 쓴다.)"""
 
     def run() -> list[dict]:
         cards = _gongjunmo_cards(today)
@@ -1712,8 +1693,7 @@ def apply_update(index_path: Path, candidates: list[dict], today: date,
         if added[name]:
             # 새 항목 삽입: 닫는 ']' 줄 바로 앞
             close_line_start = src.rfind("\n", 0, end - 1) + 1
-            comment = f"        // ===== {now.strftime('%Y-%m-%d %H:%M')} 자동 업데이트 추가분 =====\n"
-            block = comment + "\n".join(serialize_entry(x) for x in added[name]) + "\n"
+            block = "\n".join(serialize_entry(x) for x in added[name]) + "\n"
             # 마지막 유지 항목에 쉼표가 없으면 붙인다
             if last_kept_line_end is not None:
                 tail = src[:last_kept_line_end].rstrip()
@@ -1750,6 +1730,8 @@ def apply_update(index_path: Path, candidates: list[dict], today: date,
         raise RuntimeError(f"수정 후 검증 실패 (파일을 고치지 않음): {exc}")
     index_path.write_text(src, encoding="utf-8")
     return stats
+
+
 def _apply_offsets(src: str, edits: list[tuple[int, int, str]]) -> str:
     out = []
     pos = 0
