@@ -543,26 +543,103 @@ def linkareer_id(url: str | None) -> str | None:
     return m.group(1) if m else None
 
 
+def incruit_id(url: str | None) -> str | None:
+    if not url or "incruit" not in url:
+        return None
+    m = re.search(r"job=(\d+)", url)
+    return m.group(1) if m else None
+
+
 def entry_source_keys(entry: dict) -> set[str]:
     keys: set[str] = set()
+    urls: list[str] = []
     for link in entry.get("links", []) or []:
-        url = link.get("url", "") if isinstance(link, dict) else ""
+        urls.append(link.get("url", "") if isinstance(link, dict) else "")
+    if entry.get("url"):
+        urls.append(entry["url"])
+    for url in urls:
         cid = cafe_article_id(url)
         if cid:
             keys.add(f"cafe:{cid}")
         aid = alio_idx(url)
         if aid:
             keys.add(f"alio:{aid}")
-    url = entry.get("url") or ""
-    lid = linkareer_id(url)
-    if lid:
-        keys.add(f"linkareer:{lid}")
+        lid = linkareer_id(url)
+        if lid:
+            keys.add(f"linkareer:{lid}")
+        iid = incruit_id(url)
+        if iid:
+            keys.add(f"incruit:{iid}")
     return keys
 
 
 def role_keywords(role: str) -> set[str]:
     words = re.findall(r"[가-힣A-Za-z]{2,}", role or "")
     return {w for w in words if len(w) >= 2}
+
+
+# 분야 카테고리 단어만으로 된 'generic'한 역할 표기
+# (예: 올공인 NCS가 "정보통신" 하나만 적힌 카드). 직무를 특정하지 않으므로
+# 회사+마감일이 같은 기존 항목이 있으면 같은 공고로 본다.
+GENERIC_ROLE_WORDS = {"정보통신", "정보기술", "정보화", "전산", "IT", "정보시스템",
+                      "전산정보", "정보처리", "통신", "보안"}
+
+
+def _dedupe_keywords(role: str) -> set[str]:
+    """중복 판정용 역할 토큰: 급수/숫자(8급, 9급)도 유지해
+    등급이 다른 직무('전산 8급' vs '전산 9급')를 구분한다."""
+    words = re.findall(r"[가-힣A-Za-z0-9]{2,}", role or "")
+    return {w for w in words if len(w) >= 2}
+
+
+# 같은 직무를 가리키는 다른 표기 (중복 판정용 정규화).
+# 예: '전산직'과 '정보기술'은 같은 직무를 가리키는 경우가 많다.
+ROLE_SYNONYMS = {
+    "전산직": "전산", "정보기술": "전산", "정보기술직": "전산",
+    "소프트웨어": "개발", "개발자": "개발",
+    "빅데이터": "데이터", "인공지능": "AI",
+    "정보보안": "보안", "정보보호": "보안",
+}
+
+
+def _norm_role_tokens(role: str) -> set[str]:
+    """역할 토큰을 동의어 정규화한 집합."""
+    return {ROLE_SYNONYMS.get(w, w) for w in _dedupe_keywords(role)}
+
+
+def is_generic_role(role: str) -> bool:
+    """역할 표기가 generic 카테고리 단어만으로 돼 있으면 True.
+    예: '정보통신', 'IT' → True. '전산 8급', '전산직', '정보통신직' → False."""
+    kws = _dedupe_keywords(role)
+    return bool(kws) and all(w in GENERIC_ROLE_WORDS for w in kws)
+
+
+def _specific_overlap(a: set[str], b: set[str]) -> bool:
+    """두 키워드 집합이 구체적인(비-generic) 키워드를 공유하면 True.
+    generic 카테고리 단어만 공유하는 경우(예: '전산 8급' vs '전산 9급')는 False."""
+    return any(w not in GENERIC_ROLE_WORDS for w in (a & b))
+
+
+def roles_overlap(a: str, b: str) -> bool:
+    """두 역할 표기가 구체적인 직무 키워드를 공유하면 True."""
+    return _specific_overlap(_norm_role_tokens(a), _norm_role_tokens(b))
+
+
+def _role_subset(a: str, b: str) -> bool:
+    """a 역할의 정규화 토큰이 b 역할의 정규화 토큰에 모두 포함되면 True.
+    (a가 b보다 덜 구체적인 표기 — 같은 공고를 덜 자세히 적은 경우.)"""
+    at = _norm_role_tokens(a)
+    bt = _norm_role_tokens(b)
+    return bool(at) and at <= bt
+
+
+def _role_base(role: str) -> str:
+    """역할 표기에서 괄호 안 수식어(예: '(주니어)')를 빼고 정규화한다.
+    마감형/상시 교차 비교(규칙 3)에서만 쓴다 — Muse가 역할 뒤에 붙인
+    '(주니어)' 같은 표시 때문에 원문 제목과 글자가 달라지는 경우를 잡는다."""
+    text = re.sub(r"\([^)]*\)", " ", role or "")
+    text = re.sub(r"\[[^\]]*\]", " ", text)
+    return norm_text(text)
 
 
 # ---------------------------------------------------------------------------
@@ -1028,7 +1105,7 @@ def collect_cafe(today: date, max_pages: int = 15, article_max: int = 60,
             if not dl:
                 continue
             key = (norm_company(e.get("company", "")), dl)
-            existing_map.setdefault(key, set()).update(role_keywords(e.get("role", "")))
+            existing_map.setdefault(key, set()).update(_dedupe_keywords(e.get("role", "")))
         for menu_id, menu_name in CAFE_MENUS.items():
             is_intern = menu_id == 198
             for page in range(1, max_pages + 1):
@@ -1064,7 +1141,9 @@ def collect_cafe(today: date, max_pages: int = 15, article_max: int = 60,
                         continue
                     # 이미 사이트에 있는 공고면 본문을 가져오지 않는다
                     ekey = (norm_company(company), deadline.isoformat())
-                    if ekey in existing_map and role_keywords(" ".join(kept)) & existing_map[ekey]:
+                    if ekey in existing_map and (
+                            _specific_overlap(_dedupe_keywords(" ".join(kept)), existing_map[ekey])
+                            or is_generic_role(" ".join(kept))):
                         skipped_early += 1
                         continue
                     if article_done >= article_max:
@@ -1608,16 +1687,65 @@ def load_existing(src: str):
     return existing
 
 
+def _same_source_diff_id(cand_key: str, e_keys: set[str]) -> bool:
+    """후보와 기존 항목이 같은 소스(접두사)인데 ID가 다르면 True (다른 공고)."""
+    if not cand_key or ":" not in cand_key:
+        return False
+    prefix = cand_key.split(":", 1)[0] + ":"
+    return any(k.startswith(prefix) and k != cand_key for k in e_keys)
+
+
 def is_duplicate(cand: dict, existing_entries: list, today: date) -> bool:
+    """후보가 기존 항목과 같은 공고인지 본다. 세 배열을 한 번에 검사한다.
+    규칙:
+      (1) 소스 식별자(_key)가 같으면 같은 공고.
+      (2) 같은 회사·같은 마감일 + 직무 키워드 겹침이면 같은 공고.
+          단, 후보 역할이 generic 카테고리 단어만이면(예: '정보통신')
+          직무 겹침이 없어도 같은 공고로 본다 — generic 카드는 직무를
+          특정하지 않으므로 회사+마감일만으로 충분하다.
+          (기존 항목이 generic이고 후보가 구체적인 경우는 제외한다 —
+          구체적인 후보는 새 정보이므로 추가한다.)
+          후보 역할이 기존 역할보다 덜 구체적인 표기(정규화 토큰 부분집합)
+          인 경우도 같은 공고로 본다 (예: '전산직' vs '정보기술 (KLWAVE…)').
+      (3) 둘 중 하나라도 마감일이 없음(마감형/상시 교차) + 직무 표기가
+          완전히 같거나(괄호 안 수식어 제외) 한쪽이 다른 쪽보다 덜 구체적인
+          표기면 같은 공고. 같은 공고가 실행마다 마감형/상시로 바뀌는
+          경우(링커리어 자동 만료일 등)를 잡는다.
+          단, 같은 소스인데 ID가 다르면 다른 공고로 본다.
+    """
     key = cand.get("_key", "")
+    cand_company = norm_company(cand.get("company", ""))
+    cand_dl = cand.get("deadline")
+    cand_role = cand.get("role", "")
+    cand_generic = is_generic_role(cand_role)
     for _, _, e in existing_entries:
-        if key and key in entry_source_keys(e):
+        e_keys = entry_source_keys(e)
+        if key and key in e_keys:
             return True
-        if (norm_company(e.get("company", "")) == norm_company(cand.get("company", ""))
-                and e.get("deadline") == cand.get("deadline")):
-            # 같은 회사·같은 마감일 + 직무 키워드 겹침이면 같은 공고로 본다
-            if role_keywords(e.get("role", "")) & role_keywords(cand.get("role", "")):
-                return True
+        if norm_company(e.get("company", "")) != cand_company:
+            continue
+        e_dl = e.get("deadline")
+        e_role = e.get("role", "")
+        if e_dl and cand_dl:
+            if e_dl == cand_dl:
+                if cand_generic:
+                    return True
+                if roles_overlap(e_role, cand_role):
+                    return True
+                if _role_subset(cand_role, e_role):
+                    return True
+        else:
+            # 둘 중 하나라도 마감일이 없음 — 직무 표기가 완전히 같거나
+            # 한쪽이 다른 쪽보다 덜 구체적인 표기면 같은 공고
+            # (괄호 안 수식어는 빼고 비교한다)
+            cand_base = _role_base(cand_role)
+            e_base = _role_base(e_role)
+            if cand_base and e_base and (
+                    cand_base == e_base
+                    or _role_subset(cand_base, e_base)
+                    or _role_subset(e_base, cand_base)):
+                if not _same_source_diff_id(key, e_keys):
+                    return True
     return False
 
 
@@ -1646,6 +1774,10 @@ def apply_update(index_path: Path, candidates: list[dict], today: date,
 
     added: dict[str, list[dict]] = {n: [] for n in ARRAY_NAMES}
     skipped: list[str] = []
+    # 같은 실행 안에서 이미 받아들인 후보와도 중복 검사한다
+    # (같은 공고가 마감형/상시 두 가지로 나오는 등, 실행 내 중복 방지).
+    seen_keys: set[str] = set(kept_keys)
+    seen_entries: list[dict] = list(all_existing)
     for cand in candidates:
         target = cand.get("_target", "public")
         array_name = {"public": "POSTINGS", "private_dated": "PRIVATE_DATED",
@@ -1656,16 +1788,20 @@ def apply_update(index_path: Path, candidates: list[dict], today: date,
         if not comp or "\ufffd" in comp or "\ufffd" in role:
             skipped.append(f"{comp or '?'} / {role[:30]} (회사명·직무 깨짐 또는 없음 — 건너뜀)")
             continue
-        if cand.get("_key", "") in kept_keys:
+        ckey = cand.get("_key", "")
+        if ckey and ckey in seen_keys:
             skipped.append(f"{cand.get('company')} / {cand.get('role', '')[:30]} (이미 있음)")
             continue
-        if is_duplicate(cand, [(0, 0, e) for e in all_existing], today):
+        if is_duplicate(cand, [(0, 0, e) for e in seen_entries], today):
             skipped.append(f"{cand.get('company')} / {cand.get('role', '')[:30]} (회사·마감일 중복)")
             continue
         entry = {k: v for k, v in cand.items() if not k.startswith("_")}
         entry = {"company": entry.pop("company"), "isNew": True, **entry} \
             if "company" in entry else {**entry, "isNew": True}
         added[array_name].append(entry)
+        if ckey:
+            seen_keys.add(ckey)
+        seen_entries.append(cand)
 
     removed: list[tuple[str, str, str]] = []
 
