@@ -333,10 +333,10 @@
           </button>
         </div>
         <p class="sub" id="subPublic">
-          수집 기준: <b>2026년 12월 5일(토) 18:05</b>
+          수집 기준: <b>2026년 12월 6일(일) 03:41</b>
         </p>
         <p class="sub" id="subPrivate" hidden>
-          수집 기준: <b>2026년 12월 5일(토) 18:05</b>
+          수집 기준: <b>2026년 12월 6일(일) 03:41</b>
         </p>
       </header>
 
@@ -452,12 +452,11 @@
     </div>
 
     <script>
-      // 2026-12-05 18:05 KST 수집분. 마감 지난 공고는 렌더링 시점에 자동 제외.
+      // 2026-12-06 03:41 KST 수집분. 마감 지난 공고는 렌더링 시점에 자동 제외.
       // NEW 배지 관리 규칙: 새로 추가되는 공고 객체에만 isNew: true 를 붙인다.
       // 다음 업데이트에서는 기존 isNew: true 를 모두 제거하고, 그때 새로 추가되는 공고에만 붙인다.
-      // (현재 표시 중: 2026-12-05 18:05 저녁 업데이트 추가분)
+      // (현재 표시 중: 2026-12-06 03:41 자동 업데이트 추가분)
       var POSTINGS = [
-        { company: "이노비즈협회", role: "DX전략팀", cat: "IT·개발", emp: "계약직(1년, 최대 1년 연장·총 2년)", headcount: "미표기", region: "경기 성남시 분당구 판교로 255 이노밸리 E동 202호", start: "2026-11-26", deadline: "2026-12-05", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2858205" }, { label: "채용사이트", url: "https://innobiz.or.kr/IB/news/notice.asp?menuno=13" } ] },
         { company: "국제식물검역인증원", role: "전산직", cat: "전산", emp: "채용형 청년인턴(3개월 후 일반직 6급 전환)", headcount: "1명", region: "본원(부산) 및 사무소(부산·광양·군산·평택·인천·포항·울산)", start: "2026-11-23", deadline: "2026-12-07", time: null, src: "알리오", links: [ { label: "알리오 공고", url: "https://job.alio.go.kr/recruitview.do?idx=307331" }, { label: "채용사이트", url: "https://www.ipab.or.kr/kor/Main.do" }, { label: "기관 공고", url: "https://www.ipab.or.kr/kor/CMS/Board/Board.do?mCode=MN015&mode=view&mgr_seq=50&board_seq=8262" } ] },
         { company: "밀양시시설관리공단", role: "전산 7급(경력직)", cat: "전산", emp: "정규직", headcount: "1명", region: "경남 밀양시", start: "2026-11-23", deadline: "2026-12-07", time: "18:00", src: "기관 홈페이지", links: [ { label: "원문 공고", url: "https://www.myfmc.or.kr/" }, { label: "채용사이트", url: "https://www.myfmc.or.kr" }, { label: "밀양시 일자리 공고", url: "https://jobs.miryang.go.kr/nmprogram/work_miryang/default.php?idx=31197&mod=o" } ] },
         { company: "강원대학교", role: "전산 8급", cat: "전산", emp: "정규직 국가공무원(경력경쟁채용)", headcount: "2명", region: "춘천(정보화본부)", start: null, deadline: "2026-12-07", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2858290" }, { label: "채용사이트", url: "https://www.kangwon.ac.kr/ko/index.do" } ] },
@@ -650,7 +649,19 @@
         { company: "부산광역시장애아동·발달장애인지원센터", role: "복지행정(개인별지원팀, 4급)", cat: "인턴", emp: "계약직", headcount: "1명", region: "부산", start: "2026-11-25", deadline: "2026-12-10", time: "11:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2857976" }, { label: "채용사이트", url: "https://www.broso.or.kr/busan/hp/bbs/SelectCmpPosNttList.do?cnterCd=02020001&bbsId=5" } ] },
         { company: "한국도로공사시설관리(주)", role: "사무자동화기기유지", cat: "전산", emp: "정규직", headcount: "1명", region: "경북 김천시", start: "2026-12-02", deadline: "2026-12-13", time: "23:59", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2861966" }, { label: "채용사이트", url: "https://recruit.incruit.com/exfm" } ] },
         // ===== 2026-12-05 저녁 업데이트 추가분 — 인디스워크 신규 1건 =====
-        { company: "한국과학기술기획평가원", role: "위촉연구직(ICT 융합 전문위원회 지원 — 통신·사이버보안·AI 인력양성 분야 투자우선순위 설정 등)", cat: "정보·통신", emp: "위촉연구직(임용 2027.2.1)", headcount: "미표기 (공고 전체 11명)", region: "충북 혁신도시(음성)", start: "2026-11-25", deadline: "2026-12-10", time: "10:00", src: "인디스워크", links: [ { label: "원문 공고 (인디스워크)", url: "https://inthiswork.com/archives/426518" }, { label: "채용사이트", url: "https://www.kistep.re.kr/board.es?mid=a10405020000&bid=0026" } ], isNew: true },
+        { company: "한국과학기술기획평가원", role: "위촉연구직(ICT 융합 전문위원회 지원 — 통신·사이버보안·AI 인력양성 분야 투자우선순위 설정 등)", cat: "정보·통신", emp: "위촉연구직(임용 2027.2.1)", headcount: "미표기 (공고 전체 11명)", region: "충북 혁신도시(음성)", start: "2026-11-25", deadline: "2026-12-10", time: "10:00", src: "인디스워크", links: [ { label: "원문 공고 (인디스워크)", url: "https://inthiswork.com/archives/426518" }, { label: "채용사이트", url: "https://www.kistep.re.kr/board.es?mid=a10405020000&bid=0026" } ] },
+        { company: "재단법인 한국자활복지개발원", isNew: true, role: "전산직", cat: "전산", emp: "무기계약직,비정규직,정규직", headcount: "미표기 (공고 전체 9명)", region: "서울,충북", start: "2026-12-04", deadline: "2026-12-18", time: null, src: "알리오", links: [ { label: "알리오 공고", url: "https://job.alio.go.kr/recruitview.do?idx=307842" } ] },
+        { company: "한국산업은행", isNew: true, role: "보안", cat: "보안", emp: "무기계약직 경력", headcount: "미표기", region: "미표기", start: "2026-12-01", deadline: "2026-12-15", time: "18:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2860592" } ] },
+        { company: "강원특별자치도원주의료원", isNew: true, role: "보안", cat: "보안", emp: "무기계약직 신입/경력", headcount: "미표기", region: "미표기", start: "2026-12-03", deadline: "2026-12-14", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2861479" } ] },
+        { company: "춘천도시공사", isNew: true, role: "개발PM", cat: "개발", emp: "정규직/계약직 신입/경력", headcount: "미표기 (공고 전체 13명)", region: "미표기", start: "2026-11-26", deadline: "2026-12-16", time: "06:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2858669" } ] },
+        { company: "시립인터넷중독예방상담센터", isNew: true, role: "디지털피해청소년상담", cat: "전산", emp: "정규직/계약직 신입/경력", headcount: "미표기", region: "미표기", start: "2026-11-24", deadline: "2026-12-09", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2861813" } ] },
+        { company: "중앙대학교의료원 광명병원", isNew: true, role: "임상연구데이터관리", cat: "AI·데이터", emp: "정규직 신입 교직원", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-06", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2861520" } ] },
+        { company: "나노종합기술원", isNew: true, role: "나노소재소자화공정개발", cat: "개발", emp: "정규직 신입", headcount: "미표기", region: "미표기", start: "2026-12-01", deadline: "2026-12-16", time: "16:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2861015" } ] },
+        { company: "티피에스", isNew: true, role: "보안", cat: "보안", emp: "정규직 신입", headcount: "미표기", region: "미표기", start: "2026-11-25", deadline: "2026-12-09", time: "06:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2858782" } ] },
+        { company: "경희의료원", isNew: true, role: "보안", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-07", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2861523" } ] },
+        { company: "한국저작원위원회", isNew: true, role: "정보기술", cat: "인턴", emp: "계약직 신입", headcount: "미표기 (공고 전체 10명)", region: "미표기", start: null, deadline: "2026-12-18", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2861472" } ] },
+        { company: "영화진흥위원회", isNew: true, role: "사무", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-11", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2858714" } ] },
+        { company: "경찰공제회", isNew: true, role: "정보보안, IT", cat: "보안", emp: "계약직 경력", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-09", time: "17:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2858340" } ] },
       ];
 
       var CATS = ["전체", "전산", "IT·개발", "AI·데이터", "보안", "정보·통신", "인턴"];
@@ -953,7 +964,7 @@
       // ===== 사기업 (링커리어 + 자소설) 2026-12-02 수집분 =====
       // 링커리어 마감일 있는 공고 34건: 상세 확인 (기업형태·자소서·접수기간 포함). 채용인원·사원수는 상세 페이지 미표기.
       // 자소설은 링커리어와 겹치지 않는 공고만 추가 (마감일 있는 10건 + 수시 6건).
-      // 사기업도 같은 NEW 규칙: 새로 추가된 공고에만 isNew: true (현재 표시 중: 2026-12-05 18:05 저녁 업데이트 추가분)
+      // 사기업도 같은 NEW 규칙: 새로 추가된 공고에만 isNew: true (현재 표시 중: 2026-12-06 03:41 자동 업데이트 추가분)
       var PRIVATE_DATED = [
         { company: "한국능률협회컨설팅", corp: "중견기업", role: "CX 컨설팅(민간기업) 프로젝트 수행지원(PA) — 데이터 분석 지원", exp: "신입", essay: "2문항", period: "2026.11.27 ~ 2026.12.06", deadline: "2026-12-06", region: "서울 영등포구", url: "https://linkareer.com/activity/367485" },
         { company: "한국석유공업", corp: "중견기업", role: "정보운영팀 — 기업 정보 시스템 운영 및 Spring 개발, 더존 ERP 개발", exp: "신입", essay: "2문항", period: "2026.11.24 ~ 2026.12.06", deadline: "2026-12-06", region: "서울 용산구", url: "https://linkareer.com/activity/366518" },
@@ -1024,24 +1035,27 @@
         { company: "크래프톤", corp: "중견기업", staff: "2,118명", role: "2027 AI FELLOWSHIP PROGRAM 7기", exp: "인턴", essay: "미표기", period: "2026.12.02 10:00 ~ 2026.12.27 11:59", deadline: "2026-12-27", region: "미표기", src: "자소설", url: "https://jasoseol.com/recruit?ec=107386" },
         { company: "웅진", corp: "중견기업", staff: "941명", role: "2027년 상반기 채용연계형 신입인턴 — Cloud Architect(인턴)", exp: "신입", essay: "미표기", period: "~ 2026.12.15 23:59", deadline: "2026-12-15", region: "미표기", src: "자소설", url: "https://woongjinit-recruiter.career.greetinghr.com/ko/guide" },
         // ===== 2026-12-05 저녁 업데이트 추가분 — 인디스워크 신규 13건 =====
-        { company: "다날", corp: "중견기업", role: "MVNO 서비스 BE 개발자", exp: "경력", essay: "미표기", period: "~ 2026.12.13 23:00", deadline: "2026-12-13", region: "경기 성남시 분당구", src: "인디스워크", url: "https://inthiswork.com/archives/426901", site: "https://welcome.danal.co.kr/job_posting/J4GxeS5T", isNew: true },
-        { company: "GC녹십자", corp: "대기업", role: "R&D AI&Data Science센터 의료영상 AI 연구원", exp: "경력", essay: "미표기", period: "~ 2026.12.13", deadline: "2026-12-13", region: "경기 용인(본사)", src: "인디스워크", url: "https://inthiswork.com/archives/426856", site: "https://careers.gcbiopharma.com/", isNew: true },
-        { company: "GC녹십자", corp: "대기업", role: "SAP HR 시스템(SuccessFactors) 운영 담당자", exp: "신입·경력", essay: "미표기", period: "~ 2026.12.13", deadline: "2026-12-13", region: "경기 용인(본사)", src: "인디스워크", url: "https://inthiswork.com/archives/426853", site: "https://careers.gcbiopharma.com/", isNew: true },
-        { company: "EY한영", corp: "외국계", role: "금융컨설팅본부 AI&Data팀 단기인턴(AI&PI)", exp: "인턴", essay: "미표기", period: "~ 2026.12.07 23:59", deadline: "2026-12-07", region: "서울", src: "인디스워크", url: "https://inthiswork.com/archives/427579", site: "https://eycareers-kr.recruiter.co.kr/career/jobs/136666", isNew: true },
-        { company: "EY한영", corp: "외국계", role: "감사부문 포렌식팀 인턴(전환형) — 디지털 증거 확보·분석, 침해사고 조사", exp: "인턴", essay: "미표기", period: "~ 2026.12.09 23:59", deadline: "2026-12-09", region: "서울 여의도", src: "인디스워크", url: "https://inthiswork.com/archives/426635", site: "https://eycareers-kr.recruiter.co.kr/career/jobs/131142", isNew: true },
-        { company: "고려해운", corp: "중견기업", role: "DT 전략기획·AI 업무개선(채용연계형 인턴)", exp: "인턴", essay: "미표기", period: "2026.12.09 ~ 2026.12.28 17:00", deadline: "2026-12-28", region: "서울 중구", src: "인디스워크", url: "https://inthiswork.com/archives/426538", site: "https://kmtc.recruiter.co.kr/career/job", isNew: true },
-        { company: "DB글로벌칩", corp: "대기업", role: "MCU 설계검증 및 응용(Test Firmware(C) 작성·검증 보드 F/W·GUI 개발)", exp: "신입·경력", essay: "미표기", period: "2026.12.03 ~ 2026.12.16", deadline: "2026-12-16", region: "경기 성남시 판교", src: "인디스워크", url: "https://inthiswork.com/archives/426927", site: "https://dbgroup.recruiter.co.kr/career/jobs/136419", isNew: true },
-        { company: "아드반테스트코리아", corp: "외국계", role: "Production Services Engineer(반도체 테스트 장비 서비스·고객 기술지원, 테스트 프로그램·FA 연계)", exp: "신입", essay: "미표기", period: "~ 2026.12.13 23:59", deadline: "2026-12-13", region: "천안·동탄·이천·청주", src: "인디스워크", url: "https://inthiswork.com/archives/427558", site: "https://advantest.recruiter.co.kr/career/jobs/136568", isNew: true },
-        { company: "AP시스템", corp: "중견기업", role: "SW기술(설비 운용 프로그램 개발·테스트, C# 기반)", exp: "경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.13", deadline: "2026-12-13", region: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/426705", site: "https://apsystems.recruiter.co.kr/career/jobs/136288", isNew: true },
-        { company: "HL Klemove", corp: "대기업", role: "IT Infra(사내 네트워크·서버·클라우드 인프라 운영 및 유지관리)", exp: "경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.16 23:59", deadline: "2026-12-16", region: "인천 송도", src: "인디스워크", url: "https://inthiswork.com/archives/426510", site: "https://hlcompany.recruiter.co.kr/career/jobs/136278", isNew: true },
-        { company: "HL Klemove", corp: "대기업", role: "ALM 엔지니어(R&D)", exp: "신입·경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.16 23:59", deadline: "2026-12-16", region: "경기 판교", src: "인디스워크", url: "https://inthiswork.com/archives/426510", site: "https://hlcompany.recruiter.co.kr/career/jobs/136278", isNew: true },
-        { company: "HL Klemove", corp: "대기업", role: "Radar Calibration SW 설계(R&D)", exp: "신입·경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.16 23:59", deadline: "2026-12-16", region: "경기 판교", src: "인디스워크", url: "https://inthiswork.com/archives/426510", site: "https://hlcompany.recruiter.co.kr/career/jobs/136278", isNew: true },
-        { company: "HL Klemove", corp: "대기업", role: "SW 품질(품질)", exp: "경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.16 23:59", deadline: "2026-12-16", region: "경기 판교", src: "인디스워크", url: "https://inthiswork.com/archives/426510", site: "https://hlcompany.recruiter.co.kr/career/jobs/136278", isNew: true },
+        { company: "다날", corp: "중견기업", role: "MVNO 서비스 BE 개발자", exp: "경력", essay: "미표기", period: "~ 2026.12.13 23:00", deadline: "2026-12-13", region: "경기 성남시 분당구", src: "인디스워크", url: "https://inthiswork.com/archives/426901", site: "https://welcome.danal.co.kr/job_posting/J4GxeS5T" },
+        { company: "GC녹십자", corp: "대기업", role: "R&D AI&Data Science센터 의료영상 AI 연구원", exp: "경력", essay: "미표기", period: "~ 2026.12.13", deadline: "2026-12-13", region: "경기 용인(본사)", src: "인디스워크", url: "https://inthiswork.com/archives/426856", site: "https://careers.gcbiopharma.com/" },
+        { company: "GC녹십자", corp: "대기업", role: "SAP HR 시스템(SuccessFactors) 운영 담당자", exp: "신입·경력", essay: "미표기", period: "~ 2026.12.13", deadline: "2026-12-13", region: "경기 용인(본사)", src: "인디스워크", url: "https://inthiswork.com/archives/426853", site: "https://careers.gcbiopharma.com/" },
+        { company: "EY한영", corp: "외국계", role: "금융컨설팅본부 AI&Data팀 단기인턴(AI&PI)", exp: "인턴", essay: "미표기", period: "~ 2026.12.07 23:59", deadline: "2026-12-07", region: "서울", src: "인디스워크", url: "https://inthiswork.com/archives/427579", site: "https://eycareers-kr.recruiter.co.kr/career/jobs/136666" },
+        { company: "EY한영", corp: "외국계", role: "감사부문 포렌식팀 인턴(전환형) — 디지털 증거 확보·분석, 침해사고 조사", exp: "인턴", essay: "미표기", period: "~ 2026.12.09 23:59", deadline: "2026-12-09", region: "서울 여의도", src: "인디스워크", url: "https://inthiswork.com/archives/426635", site: "https://eycareers-kr.recruiter.co.kr/career/jobs/131142" },
+        { company: "고려해운", corp: "중견기업", role: "DT 전략기획·AI 업무개선(채용연계형 인턴)", exp: "인턴", essay: "미표기", period: "2026.12.09 ~ 2026.12.28 17:00", deadline: "2026-12-28", region: "서울 중구", src: "인디스워크", url: "https://inthiswork.com/archives/426538", site: "https://kmtc.recruiter.co.kr/career/job" },
+        { company: "DB글로벌칩", corp: "대기업", role: "MCU 설계검증 및 응용(Test Firmware(C) 작성·검증 보드 F/W·GUI 개발)", exp: "신입·경력", essay: "미표기", period: "2026.12.03 ~ 2026.12.16", deadline: "2026-12-16", region: "경기 성남시 판교", src: "인디스워크", url: "https://inthiswork.com/archives/426927", site: "https://dbgroup.recruiter.co.kr/career/jobs/136419" },
+        { company: "아드반테스트코리아", corp: "외국계", role: "Production Services Engineer(반도체 테스트 장비 서비스·고객 기술지원, 테스트 프로그램·FA 연계)", exp: "신입", essay: "미표기", period: "~ 2026.12.13 23:59", deadline: "2026-12-13", region: "천안·동탄·이천·청주", src: "인디스워크", url: "https://inthiswork.com/archives/427558", site: "https://advantest.recruiter.co.kr/career/jobs/136568" },
+        { company: "AP시스템", corp: "중견기업", role: "SW기술(설비 운용 프로그램 개발·테스트, C# 기반)", exp: "경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.13", deadline: "2026-12-13", region: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/426705", site: "https://apsystems.recruiter.co.kr/career/jobs/136288" },
+        { company: "HL Klemove", corp: "대기업", role: "IT Infra(사내 네트워크·서버·클라우드 인프라 운영 및 유지관리)", exp: "경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.16 23:59", deadline: "2026-12-16", region: "인천 송도", src: "인디스워크", url: "https://inthiswork.com/archives/426510", site: "https://hlcompany.recruiter.co.kr/career/jobs/136278" },
+        { company: "HL Klemove", corp: "대기업", role: "ALM 엔지니어(R&D)", exp: "신입·경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.16 23:59", deadline: "2026-12-16", region: "경기 판교", src: "인디스워크", url: "https://inthiswork.com/archives/426510", site: "https://hlcompany.recruiter.co.kr/career/jobs/136278" },
+        { company: "HL Klemove", corp: "대기업", role: "Radar Calibration SW 설계(R&D)", exp: "신입·경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.16 23:59", deadline: "2026-12-16", region: "경기 판교", src: "인디스워크", url: "https://inthiswork.com/archives/426510", site: "https://hlcompany.recruiter.co.kr/career/jobs/136278" },
+        { company: "HL Klemove", corp: "대기업", role: "SW 품질(품질)", exp: "경력", essay: "미표기", period: "2026.12.02 ~ 2026.12.16 23:59", deadline: "2026-12-16", region: "경기 판교", src: "인디스워크", url: "https://inthiswork.com/archives/426510", site: "https://hlcompany.recruiter.co.kr/career/jobs/136278" },
+        { company: "엘리스그룹", isNew: true, deadline: "2027-03-03", role: "데이터센터 운영 매니저", exp: "신입", essay: "미표기", period: "2026.12.03 ~ 2027.03.03", region: "서울 강남구", url: "https://linkareer.com/activity/368901" },
+        { company: "수시채용", isNew: true, deadline: "2026-12-09", role: "정보보안 직무 신입 채용", exp: "신입", essay: "미표기", period: "2026.12.03 ~ 2026.12.09", region: "경기 용인시 기흥구", url: "https://linkareer.com/activity/368824" },
+        { company: "재단법인 한국자활복지개발원", isNew: true, deadline: "2026-12-18", role: "2026년 한국자활복지개발원 직원 채용 공고(4차)", exp: "신입", essay: "미표기", period: "", region: "미표기", url: "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612040001994" },
       ];
 
       // 채용 시 마감/상시채용 68건: 목록 기준 (회사명·직무·신입/경력·지역·마감구분)
       var PRIVATE_OPEN = [
-        { company: "NHN Cloud", role: "SW 취약점 분석 및 CERT(침해사고 대응)", exp: "경력", region: "경기 성남시 판교 / 경남 김해", close: "채용 시 마감", corp: "기타기업", staff: "369명", essay: "미표기", src: "자소설", url: "https://jasoseol.com/recruit/107550", isNew: true },
+        { company: "NHN Cloud", role: "SW 취약점 분석 및 CERT(침해사고 대응)", exp: "경력", region: "경기 성남시 판교 / 경남 김해", close: "채용 시 마감", corp: "기타기업", staff: "369명", essay: "미표기", src: "자소설", url: "https://jasoseol.com/recruit/107550" },
         { company: "컴투스", role: "개발PM", exp: "신입·경력", region: "서울", close: "채용 시 마감" },
         { company: "무하유", role: "AI 서비스 품질", exp: "신입·경력", region: "경기", close: "채용 시 마감" },
         { company: "발렉스", role: "IT Infra", exp: "신입·경력", region: "서울", close: "채용 시 마감" },
@@ -1156,12 +1170,14 @@
         { company: "플랜핏", role: "Product Engineer(인턴)", exp: "인턴", region: "미표기", close: "채용 시 마감" },
         { company: "Veeva Systems", role: "Associate Consultant", exp: "신입", region: "미표기", close: "채용 시 마감" },
         // ===== 2026-12-05 저녁 업데이트 추가분 — 인디스워크 신규 6건 =====
-        { company: "핀다", corp: "스타트업", role: "Product Engineer 인턴(오픈업)", exp: "인턴", region: "서울 강남구", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/426805", site: "https://finda.career.greetinghr.com/ko/o/247223", isNew: true },
-        { company: "오늘의집", corp: "스타트업", role: "IT 자산 운영 매니저(계약직, 12개월)", exp: "경력", region: "서울 서초구", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/426752", site: "https://bucketplace.career.greetinghr.com/ko/o/235109", isNew: true },
-        { company: "요꼬가와", corp: "외국계", role: "Solution Architect (Data Analytics & AI)", exp: "경력", region: "서울", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/427614", site: "https://wd3.myworkdaysite.com/ko-KR/recruiting/yokogawa/yokogawa-career-site/job/Seoul/Solution-Architect--Data-Analytics---AI-_R-13752", isNew: true },
-        { company: "센드버드", corp: "외국계", role: "Forward Deployed Product Manager, Intern(Delight.ai AI 에이전트 설계·구축·배포, 평가·벤치마크)", exp: "인턴", region: "미표기", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/427211", site: "https://delight.ai/job/8276047002", isNew: true },
-        { company: "마키나락스", corp: "스타트업", role: "Forward Deployed Engineer – LLM(산업현장 AI 개발, RAG·Fine tuning)", exp: "신입", region: "창원 (온보딩 3개월 서울)", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/427182", site: "https://makinarocks.career.greetinghr.com/ko/o/207418", isNew: true },
-        { company: "플랜핏", corp: "스타트업", role: "Product Owner(인턴, 6개월)", exp: "인턴", region: "서울 마포구", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/427514", site: "https://planfit.career.greetinghr.com/ko/o/247496", isNew: true },
+        { company: "핀다", corp: "스타트업", role: "Product Engineer 인턴(오픈업)", exp: "인턴", region: "서울 강남구", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/426805", site: "https://finda.career.greetinghr.com/ko/o/247223" },
+        { company: "오늘의집", corp: "스타트업", role: "IT 자산 운영 매니저(계약직, 12개월)", exp: "경력", region: "서울 서초구", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/426752", site: "https://bucketplace.career.greetinghr.com/ko/o/235109" },
+        { company: "요꼬가와", corp: "외국계", role: "Solution Architect (Data Analytics & AI)", exp: "경력", region: "서울", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/427614", site: "https://wd3.myworkdaysite.com/ko-KR/recruiting/yokogawa/yokogawa-career-site/job/Seoul/Solution-Architect--Data-Analytics---AI-_R-13752" },
+        { company: "센드버드", corp: "외국계", role: "Forward Deployed Product Manager, Intern(Delight.ai AI 에이전트 설계·구축·배포, 평가·벤치마크)", exp: "인턴", region: "미표기", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/427211", site: "https://delight.ai/job/8276047002" },
+        { company: "마키나락스", corp: "스타트업", role: "Forward Deployed Engineer – LLM(산업현장 AI 개발, RAG·Fine tuning)", exp: "신입", region: "창원 (온보딩 3개월 서울)", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/427182", site: "https://makinarocks.career.greetinghr.com/ko/o/207418" },
+        { company: "플랜핏", corp: "스타트업", role: "Product Owner(인턴, 6개월)", exp: "인턴", region: "서울 마포구", close: "채용 시 마감", essay: "미표기", src: "인디스워크", url: "https://inthiswork.com/archives/427514", site: "https://planfit.career.greetinghr.com/ko/o/247496" },
+        { company: "미표기", isNew: true, close: "채용 시 마감", role: "시 성균관대학교 AI CAMPUS", exp: "신입", essay: "미표기", period: "", region: "미표기", url: "https://jasoseol.com/recruit/107384" },
+        { company: "미표기", isNew: true, close: "채용 시 마감", role: "LLM 기술 개발 (LLM / Agent)수시", exp: "신입", essay: "미표기", period: "", region: "미표기", url: "https://jasoseol.com/recruit/107430" },
       ];
 
       var pState = { q: "", filter: "전체", onlyNew: false, view: "list", calYear: null, calMonth: null, selectedDate: null };
