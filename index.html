@@ -674,6 +674,18 @@
         });
       }
 
+      // 알리오 공고 링크는 기기에 맞게 바꾼다. 데스크톱 URL(recruitview.do)은 모바일 브라우저에서
+      // 열면 알리오가 모바일 홈(/mobile2021/home.do)으로 보내버려 공고에 닿지 않는다.
+      function isMobileDevice() {
+        return /iPhone|iPod|Android/i.test(navigator.userAgent);
+      }
+      function deviceUrl(u) {
+        if (!u) return u;
+        var m = String(u).match(/^https:\/\/job\.alio\.go\.kr\/recruitview\.do\?idx=(\d+)/);
+        if (m && isMobileDevice()) return "https://job.alio.go.kr/mobile2021/recruit/recruitView.do?idx=" + m[1];
+        return u;
+      }
+
       function buildChips(el, items, key) {
         items.forEach(function (name) {
           var b = document.createElement("button");
@@ -748,7 +760,7 @@
         // NEW 배지: 합친 카드의 직무 중 하나라도 신규(isNew)면 D-day 배지 왼쪽에 표시
         var newBadge = g.roles.some(function (p) { return p.isNew; }) ? '<span class="new-badge">NEW</span>' : "";
         var links = mergedLinks(g.roles).map(function (l, i) {
-          return '<a class="' + (i === 0 ? "primary" : "ghost") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
+          return '<a class="' + (i === 0 ? "primary" : "ghost") + '" href="' + esc(deviceUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
         }).join("");
         var body = g.roles.length === 1
           ? roleSectionHTML(g.roles[0], now)
@@ -882,9 +894,13 @@
           var p = now.date.split("-");
           var end = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
           var start = new Date(end); start.setUTCMonth(start.getUTCMonth() - 2);
-          document.getElementById("alioLink").href =
-            "https://job.alio.go.kr/recruit.do?pageNo=1&s_date=" + f(start) + "&e_date=" + f(end) +
-            "&org_type=&org_name=&search_type=&keyword=&order=REG_DATE&sort=DESC&pageSet=10";
+          if (isMobileDevice()) {
+            document.getElementById("alioLink").href = "https://job.alio.go.kr/mobile2021/recruit/recruit.do";
+          } else {
+            document.getElementById("alioLink").href =
+              "https://job.alio.go.kr/recruit.do?pageNo=1&s_date=" + f(start) + "&e_date=" + f(end) +
+              "&org_type=&org_name=&search_type=&keyword=&order=REG_DATE&sort=DESC&pageSet=10";
+          }
         }
         updateAlioLink();
         // 페이지를 오래 열어둔 채 날짜가 바뀌어도, 클릭하는 순간 오늘 날짜로 다시 계산
