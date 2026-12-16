@@ -333,16 +333,16 @@
           </button>
         </div>
         <p class="sub" id="subPublic">
-          수집 기준: <b>2026년 12월 16일(수) 13:44</b>
+          수집 기준: <b>2026년 12월 16일(수) 21:18</b>
         </p>
         <p class="sub" id="subPrivate" hidden>
-          수집 기준: <b>2026년 12월 16일(수) 13:44</b>
+          수집 기준: <b>2026년 12월 16일(수) 21:18</b>
         </p>
       </header>
 
       <div class="tabs" role="tablist" aria-label="공기업·사기업 탭">
-        <button type="button" class="tab-btn" id="tabPublic" role="tab" aria-selected="true">공기업<span class="tcount">126건</span></button>
-        <button type="button" class="tab-btn" id="tabPrivate" role="tab" aria-selected="false">사기업<span class="tcount">414건</span></button>
+        <button type="button" class="tab-btn" id="tabPublic" role="tab" aria-selected="true">공기업<span class="tcount">136건</span></button>
+        <button type="button" class="tab-btn" id="tabPrivate" role="tab" aria-selected="false">사기업<span class="tcount">430건</span></button>
       </div>
 
       <div class="toolbar" id="publicToolbar">
@@ -452,10 +452,10 @@
     </div>
 
     <script>
-      // 2026-12-16 13:44 KST 수집분. 마감 지난 공고는 렌더링 시점에 자동 제외.
+      // 2026-12-16 21:18 KST 수집분. 마감 지난 공고는 렌더링 시점에 자동 제외.
       // NEW 배지 관리 규칙: 새로 추가되는 공고 객체에만 isNew: true 를 붙인다.
       // 다음 업데이트에서는 기존 isNew: true 를 모두 제거하고, 그때 새로 추가되는 공고에만 붙인다.
-      // (현재 표시 중: 2026-12-16 13:44 자동 업데이트 추가분)
+      // (현재 표시 중: 2026-12-16 21:18 저녁 업데이트 추가분)
       var POSTINGS = [
         { company: "자동차손해배상진흥원", role: "전산(일반 정직원, 주임 5급)", cat: "전산", emp: "정규직", headcount: "1명", region: "서울", start: "2026-11-27", deadline: "2026-12-17", time: "10:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2859105" }, { label: "채용사이트", url: "https://tacss.recruiter.co.kr/career/job" } ] },
         // ===== 공준모 정규직 캘린더(11/30~12/6) 추가분 6건 (2026-11-30 수집) =====
@@ -619,43 +619,17 @@
         { company: "경기도", role: "AI서비스개발 전문요원", cat: "AI·데이터", emp: "계약직(시간선택제 임기제 나급)", headcount: "1명", region: "경기", start: "2026-12-28", deadline: "2026-12-30", time: "18:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2865457" }, { label: "채용사이트", url: "https://www.gg.go.kr/bbs/board.do?bsIdx=677&menuId=2210" } ] },
         { company: "선박해양플랜트연구소", role: "체험형 청년인턴 인턴행정원", cat: "인턴", emp: "체험형인턴", headcount: "미표기", region: "미표기", start: "", deadline: "2026-12-28", time: "", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2865279" }, { label: "채용사이트", url: "https://kriso.recruiter.co.kr/app/jobnotice/list" } ] },
         { company: "영상물등급위원회", role: "정규직 사무직-일반행정(정보화 및 경영 관련 행정 업무 포함)", cat: "전산", emp: "정규직 신입", headcount: "3명", region: "미표기", start: "2026-12-10", deadline: "2026-12-23", time: "13:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863716" }, { label: "채용사이트", url: "https://kmrb.recruiter.co.kr" } ] },
-        { company: "재단법인 한국자활복지개발원", isNew: true, role: "전산직", cat: "전산", emp: "무기계약직,비정규직,정규직", headcount: "미표기 (공고 전체 9명)", region: "서울,충북", start: "2026-12-04", deadline: "2026-12-18", time: null, src: "알리오", links: [ { label: "알리오 공고", url: "https://job.alio.go.kr/recruitview.do?idx=307842" } ] },
-        { company: "한국조폐공사", isNew: true, role: "정보통신", cat: "통신", emp: "비정규직", headcount: "미표기 (공고 전체 2명)", region: "경북", start: null, deadline: "2026-12-28", time: null, src: "올공인", links: [ { label: "원문공고", url: "https://www.komsco.com/kor/88/recruitment/211?pageIndex=1&searchCondition=&searchKeyword=" } ] },
-        { company: "(재)우체국금융개발원", isNew: true, role: "정보통신", cat: "통신", emp: "청년인턴(체험형)", headcount: "미표기 (공고 전체 17명)", region: "서울,부산,대구,전남광주", start: null, deadline: "2026-12-24", time: null, src: "올공인", links: [ { label: "원문공고", url: "https://www.posid.or.kr/" } ] },
-        { company: "국제우편물류센터", isNew: true, role: "보안검색", cat: "보안", emp: "무기계약직 신입", headcount: "미표기", region: "미표기", start: "2026-12-15", deadline: "2026-12-22", time: "18:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865574" } ] },
-        { company: "국가과학기술연구회", isNew: true, role: "행정전문화-정보보안", cat: "보안", emp: "정규직 경력", headcount: "미표기 (공고 전체 14명)", region: "미표기", start: "2026-12-14", deadline: "2026-12-29", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865187" } ] },
-        { company: "통일부 국립평화통일민주교육원", isNew: true, role: "통신", cat: "통신", emp: "무기계약직 신입", headcount: "미표기", region: "미표기", start: "2026-12-11", deadline: "2026-12-21", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863471" } ] },
-        { company: "차세대융합기술연구원", isNew: true, role: "보안", cat: "보안", emp: "무기계약직/계약직/체험형인턴 신입/경력", headcount: "미표기 (공고 전체 11명)", region: "미표기", start: null, deadline: "2026-12-16", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865461" } ] },
-        { company: "경기지방고용노동청 성남지청", isNew: true, role: "보안", cat: "보안", emp: "무기계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-18", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2864397" } ] },
-        { company: "춘천도시공사", isNew: true, role: "개발PM", cat: "개발", emp: "정규직/계약직 신입/경력", headcount: "미표기 (공고 전체 13명)", region: "미표기", start: "2026-11-26", deadline: "2026-12-16", time: "06:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2858669" } ] },
-        { company: "한국관광협회중앙회", isNew: true, role: "관광진흥개발기금융자사업운영", cat: "개발", emp: "정규직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-18", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865484" } ] },
-        { company: "대한민국시도지사협의회", isNew: true, role: "지역개발학", cat: "개발", emp: "정규직/계약직 신입/경력", headcount: "미표기", region: "미표기", start: "2026-12-14", deadline: "2026-12-27", time: "23:59", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2864102" } ] },
-        { company: "혁신형소형모듈원자로기술개발사업단", isNew: true, role: "SMR기술개발", cat: "개발", emp: "정규직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-22", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2862597" } ] },
-        { company: "한국혁신의약품컨소시엄", isNew: true, role: "사업개발", cat: "개발", emp: "정규직 경력", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-18", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2862501" } ] },
-        { company: "칠곡경북대학교병원", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-21", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865905" } ] },
-        { company: "연세대학교 체육위원회", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-21", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865679" } ] },
-        { company: "한국서부발전 평택발전본부", isNew: true, role: "사무", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-30", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865661" } ] },
-        { company: "기초과학연구원", isNew: true, role: "행정, 시설물인프라, 연구인프라", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-30", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865658" } ] },
-        { company: "한국장애인고용공단 대전발달·충북발달·충남발달", isNew: true, role: "직업능력개발훈련교사", cat: "인턴", emp: "체험형인턴", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-30", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865654" } ] },
-        { company: "산림청", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-22", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865395" } ] },
-        { company: "동작세무서", isNew: true, role: "사무", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-18", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865386" } ] },
-        { company: "한국개발연구원", isNew: true, role: "국제개발협력사업", cat: "인턴", emp: "계약직 신입/경력", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-28", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865373" } ] },
-        { company: "대한적십자사 혈장분획센터", isNew: true, role: "사무보조", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-30", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865366" } ] },
-        { company: "선박해양플랜트연구소", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-28", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865280" } ] },
-        { company: "광진문화재단", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-21", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2864551" } ] },
-        { company: "경상국립대학교 산학협력단", isNew: true, role: "사무", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-18", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2864402" } ] },
-        { company: "부안우체국", isNew: true, role: "사무", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-21", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2864198" } ] },
-        { company: "국립창원대학교 남해캠퍼스", isNew: true, role: "사무", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-17", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2864053" } ] },
-        { company: "보건복지부", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-18", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2864051" } ] },
-        { company: "강원정보문화산업진흥원", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-20", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863964" } ] },
-        { company: "주택관리공단 경기남부지사", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-17", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863963" } ] },
-        { company: "우체국물류지원단 부산지사", isNew: true, role: "사무", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-17", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863960" } ] },
-        { company: "국민권익위원회", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입/경력", headcount: "미표기 (공고 전체 75명)", region: "미표기", start: "2026-12-10", deadline: "2026-12-21", time: "18:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863892" } ] },
-        { company: "한전KDN 제천지사", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-27", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863805" } ] },
-        { company: "서울대학교 간호대학", isNew: true, role: "행정", cat: "인턴", emp: "계약직 신입", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-17", time: "10:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863745" } ] },
-        { company: "한국장애인고용공단 경북지사", isNew: true, role: "직업능력개발훈련교사", cat: "인턴", emp: "체험형인턴/계약직 신입/경력", headcount: "미표기", region: "미표기", start: null, deadline: "2026-12-18", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863399" } ] },
-        { company: "강원랜드", isNew: true, role: "보안검색대운영", cat: "인턴", emp: "계약직 신입", headcount: "미표기 (공고 전체 75명)", region: "미표기", start: null, deadline: "2026-12-22", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863189" } ] },
-        { company: "밀양물산", isNew: true, role: "VOD플랫폼출고관리", cat: "인턴", emp: "계약직 신입", headcount: "미표기 (공고 전체 18명)", region: "미표기", start: "2026-12-11", deadline: "2026-12-21", time: "18:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2862900" } ] },
+        // ===== 2026-12-16 저녁 업데이트 추가분 — 공기업 신규 10건 =====
+        { company: "한국보훈복지의료공단 부산보훈병원", isNew: true, role: "청년인턴(체험형) 간호조무사", cat: "인턴", emp: "체험형인턴", headcount: "1명", region: "부산", start: "2026-12-14", deadline: "2026-12-24", time: "10:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865441" }, { label: "채용사이트", url: "https://www.bohun.or.kr/main/na/ntt/selectNttList.do?mi=32374&bbsId=1158" } ] },
+        { company: "한국식품안전관리인증원", isNew: true, role: "IT/전산분야 6급", cat: "전산", emp: "정규직 경력", headcount: "1명", region: "충북 청주", start: "2026-12-16", deadline: "2026-12-31", time: "17:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865987" }, { label: "채용사이트", url: "https://www.haccp.or.kr/user/board.do?board=763" } ] },
+        { company: "해양환경공단", isNew: true, role: "체험형 청년인턴 사무행정 보조(본사 6명·부산 2명, 장애인 제한경쟁)", cat: "인턴", emp: "체험형인턴", headcount: "8명", region: "서울·부산", start: "2026-12-16", deadline: "2026-12-30", time: "", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2866102" }, { label: "채용사이트", url: "https://www.koem.or.kr/site/insa/ex/board/List.do?cbIdx=478" } ] },
+        { company: "국가수리과학연구소", isNew: true, role: "체험형 청년인턴(인공지능 연구·암호 연구·인사총무팀 등)", cat: "인턴", emp: "체험형인턴", headcount: "미표기", region: "대전", start: "2026-12-16", deadline: "2027-01-05", time: "23:59", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865976" }, { label: "채용사이트", url: "https://nims.recruiter.co.kr/career/jobposting" } ] },
+        { company: "근로복지공단 동해병원", isNew: true, role: "청년(체험형)인턴 보건의료정보관리사", cat: "인턴", emp: "체험형인턴", headcount: "1명", region: "강원 동해", start: "2026-12-16", deadline: "2026-12-23", time: "16:30", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865969" }, { label: "채용사이트", url: "https://comwel.saramin.co.kr/" } ] },
+        { company: "대한무역투자진흥공사(KOTRA)", isNew: true, role: "체험형 청년인턴 행정보조", cat: "인턴", emp: "체험형인턴", headcount: "미표기", region: "서울·지방지원본부", start: "2026-12-17", deadline: "2026-12-30", time: "23:59", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865997" }, { label: "채용사이트", url: "https://www.kotra.or.kr/subList/20000005817" } ] },
+        { company: "합천군시설관리공단", isNew: true, role: "체험형 청년인턴 업무지원(행정 및 운영 업무지원)", cat: "인턴", emp: "체험형인턴", headcount: "3명", region: "경남 합천", start: "", deadline: "2026-12-16", time: "", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865958" }, { label: "채용사이트", url: "http://hfmc.k-job.kr" } ] },
+        { company: "충청남도의회", isNew: true, role: "체험형 청년인턴(총무·기획홍보/도민소통·입법정책·예산정책)", cat: "인턴", emp: "체험형인턴", headcount: "7명", region: "충남 내포", start: "2026-12-17", deadline: "2026-12-31", time: "18:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865840" } ] },
+        { company: "통일부 국립평화통일민주교육원", isNew: true, role: "시설관리(통신 자격 분야 포함)", cat: "통신", emp: "무기계약직", headcount: "2명", region: "경기 연천", start: "2026-12-11", deadline: "2026-12-21", time: "", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2863471" } ] },
+        { company: "총포화약안전기술협회", isNew: true, role: "일반직 3급 부서장(전산관리 업무 포함)", cat: "전산", emp: "정규직 경력", headcount: "1명", region: "서울", start: "2026-12-04", deadline: "2026-12-17", time: "18:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2861384" } ] },
       ];
 
       var CATS = ["전체", "전산", "IT·개발", "AI·데이터", "보안", "정보·통신", "인턴"];
@@ -974,7 +948,7 @@
       // ===== 사기업 (링커리어 + 자소설) 2026-12-02 수집분 =====
       // 링커리어 마감일 있는 공고 34건: 상세 확인 (기업형태·자소서·접수기간 포함). 채용인원·사원수는 상세 페이지 미표기.
       // 자소설은 링커리어와 겹치지 않는 공고만 추가 (마감일 있는 10건 + 수시 6건).
-      // 사기업도 같은 NEW 규칙: 새로 추가된 공고에만 isNew: true (현재 표시 중: 2026-12-16 13:44 자동 업데이트 추가분)
+      // 사기업도 같은 NEW 규칙: 새로 추가된 공고에만 isNew: true (현재 표시 중: 2026-12-16 21:18 저녁 업데이트 추가분)
       var PRIVATE_DATED = [
         { company: "김앤장법률사무소", corp: "대기업", staff: "4,200명", role: "IT 부문 (개발, IT 지원, IT 운영, 정보보안)", exp: "신입·경력", essay: "1문항 (자유양식)", period: "2026.12.14 ~ 2027.01.04", deadline: "2027-01-04", region: "서울 종로구", src: "자소설", url: "https://jasoseol.com/recruit/107659" },
         { company: "ESTgames", corp: "중소기업", role: "MMORPG 콘텐츠 및 시스템 기획자", exp: "신입", essay: "미표기 (자유양식 이력서·포트폴리오 제출)", period: "2026.09.21 ~ 2026.12.31", deadline: "2026-12-31", region: "서울 서초구", url: "https://linkareer.com/activity/352148" },
@@ -1085,11 +1059,12 @@
         { company: "코드잇", corp: "스타트업", role: "백엔드 엔지니어(산업기능요원)", exp: "신입", essay: "1문항 (지원동기)", period: "2026.12.15 ~ 2027.03.15", deadline: "2027-03-15", region: "서울", src: "링커리어", url: "https://linkareer.com/activity/371358", site: "https://careers.codeit.com/c/VhocmZxWah" },
         // ===== 2026-12-16 아침 업데이트 추가분 — 신규 1건 =====
         { company: "MG캐피탈", corp: "대기업", staff: "222명", role: "디지털(IT) 기획·개발 (채용연계형 인턴)", exp: "인턴(채용연계형)", essay: "문항 수 미확인 (1번: 지원 직무 수행에 필요한 역량과 이를 개발하기 위해 노력한 경험)", period: "2026.12.16 ~ 2026.12.20", deadline: "2026-12-20", region: "서울 강남구", src: "자소설", url: "https://jasoseol.com/recruit/107661", site: "https://www.mgcap.co.kr/" },
-        { company: "유비벨록스", isNew: true, deadline: "2027-03-16", role: "개발자 채용", exp: "신입", essay: "미표기", period: "2026.12.16 ~ 2027.03.16", region: "서울 구로구", url: "https://linkareer.com/activity/371597" },
-        { company: "범진전자", isNew: true, deadline: "2027-01-15", role: "소프트개발그룹 신입 채용 (면접비 지급)", exp: "신입", essay: "미표기", period: "2026.12.16 ~ 2027.01.15", region: "경기 수원시 권선구", url: "https://linkareer.com/activity/371547" },
-        { company: "JYP엔터테인먼트", isNew: true, deadline: "2027-03-08", role: "[Blue Garage] AI Artist / AI Product Engineer", exp: "신입", essay: "미표기", period: "2026.12.08 ~ 2027.03.08", region: "서울 강동구", url: "https://linkareer.com/activity/370003" },
-        { company: "근로복지공단", isNew: true, deadline: "2026-12-21", role: "[대구병원] 공무직(전기기계통신기사_기계분야) 신규 채용", exp: "신입", essay: "미표기", period: "", region: "미표기", url: "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612140004740" },
-        { company: "재단법인 한국자활복지개발원", isNew: true, deadline: "2026-12-18", role: "2026년 한국자활복지개발원 직원 채용 공고(4차)", exp: "신입", essay: "미표기", period: "", region: "미표기", url: "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612040001994" },
+        // ===== 2026-12-16 저녁 업데이트 추가분 — 신규 5건 =====
+        { company: "태웅로직스", isNew: true, corp: "중견기업", staff: "400명", role: "AX전략팀", exp: "신입·경력", essay: "2문항", period: "2026.12.16 ~ 2026.12.30", deadline: "2026-12-30", region: "서울 서초구", src: "링커리어", url: "https://linkareer.com/activity/371538", site: "https://taewoong.ninehire.site/job_posting/U1uEZOdf" },
+        { company: "범진전자", isNew: true, corp: "중소기업", role: "소프트개발그룹", exp: "신입", essay: "미표기", period: "2026.12.16 ~ 2027.01.15", deadline: "2027-01-15", region: "경기 수원시 권선구", src: "링커리어", url: "https://linkareer.com/activity/371547", site: "https://bumjin.net/" },
+        { company: "당근마켓", isNew: true, corp: "중견기업", role: "Software Engineer, Machine Learning (석사)", exp: "신입", essay: "미표기", period: "2026.12.16 ~ 2027.01.31", deadline: "2027-01-31", region: "서울 서초구", src: "링커리어", url: "https://linkareer.com/activity/371709", site: "https://about.daangn.com" },
+        { company: "유진투자선물", isNew: true, corp: "대기업", staff: "102명", role: "IT 서버·인프라/네트워크·정보보안/업무·계정계", exp: "신입·경력", essay: "문항 수 미확인 (로그인 필요)", period: "2026.12.16 ~ 2027.01.10", deadline: "2027-01-10", region: "서울 영등포구", src: "자소설", url: "https://jasoseol.com/recruit/107681", site: "https://eugene.recruiter.co.kr/career/jobs/137553" },
+        { company: "케이씨텍", isNew: true, corp: "중견기업", staff: "773명", role: "반도체 CMP 장비 제어 SW 개발", exp: "경력", essay: "문항 수 미확인 (로그인 필요)", period: "2026.12.15 ~ 2026.12.23", deadline: "2026-12-23", region: "경기 화성시 동탄", src: "자소설", url: "https://jasoseol.com/recruit/107678" },
       ];
 
       // 채용 시 마감/상시채용 68건: 목록 기준 (회사명·직무·신입/경력·지역·마감구분)
@@ -1451,9 +1426,19 @@
         { company: "VonAI", role: "AX Project Manager(채용 연계형 인턴)", exp: "인턴", region: "경기 용인시 기흥구", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431320", site: "https://www.vonai.io/careers/fcec47eb-d638-415c-b9dc-2932cc60c8c6" },
         { company: "VonAI", role: "AX Project Manager(신입)", exp: "신입", region: "경기 용인시 기흥구", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431326", site: "https://www.vonai.io/careers/ec1a437a-c5fd-452d-87f7-c6efa15c651d" },
         // ===== 2026-12-16 아침 업데이트 추가분 — 신규 1건 =====
-        { company: "태웅로직스", role: "AX전략팀 (신입/경력)", exp: "신입·경력", region: "서울 서초구", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431395", site: "https://taewoong.ninehire.site/job_posting/U1uEZOdf" },
-        { company: "미표기", isNew: true, close: "채용 시 마감", role: "시 성균관대학교 AI CAMPUS", exp: "신입", essay: "미표기", period: "", region: "미표기", url: "https://jasoseol.com/recruit/107384" },
-        { company: "미표기", isNew: true, close: "채용 시 마감", role: "LLM 기술 개발 (LLM / Agent)수시", exp: "신입", essay: "미표기", period: "", region: "미표기", url: "https://jasoseol.com/recruit/107430" },
+        // ===== 2026-12-16 저녁 업데이트 추가분 — 신규 12건 =====
+        { company: "유비벨록스", isNew: true, role: "개발자(서버·디바이스·소프트웨어 개발)", exp: "신입·경력", region: "서울 구로구", close: "채용 시 마감", corp: "중견기업", essay: "2문항", src: "링커리어", url: "https://linkareer.com/activity/371597", site: "https://www.ubivelox.com/" },
+        { company: "나니아랩스", isNew: true, role: "Product Solution Engineer", exp: "경력 무관", region: "서울 강남구", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431572", site: "https://narnialabs.careers.team/job-descriptions/5xEw93Y0bl" },
+        { company: "나니아랩스", isNew: true, role: "CS Engineer (솔루션 Part)", exp: "경력 무관", region: "서울 강남구", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431575", site: "https://narnialabs.careers.team/job-descriptions/eR0xvaREmD" },
+        { company: "나니아랩스", isNew: true, role: "CS Engineer (제품 Part)", exp: "경력 무관", region: "서울 강남구", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431578", site: "https://narnialabs.careers.team/job-descriptions/k1EBKPY8yq" },
+        { company: "디든로보틱스", isNew: true, role: "Project Manager(조선소 로봇 자동화)", exp: "경력 무관", region: "미표기", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431584", site: "https://didenrobotics.ninehire.site/job_posting/SaS7PCjp" },
+        { company: "크래프톤", isNew: true, role: "[AI Research Div.] Foundation Model Evaluation Engineer", exp: "경력·인턴", region: "미표기", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431604", site: "https://job-boards.greenhouse.io/krafton/jobs/8632414002" },
+        { company: "Amazon", isNew: true, role: "Software Development Engineer, AWS Forward Deployed Engineering", exp: "신입·경력", region: "서울", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431612", site: "https://atoz.amazon/en-us/jobs/job/10603982" },
+        { company: "Dell Technologies", isNew: true, role: "Field Service Engineer", exp: "신입·경력", region: "미표기", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431617", site: "https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/careers/job/303486" },
+        { company: "로브로스", isNew: true, role: "[하드웨어팀] Humanoid Robotics Engineer – Data Acquisition & Learning", exp: "신입·경력", region: "서울 성동구", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431462", site: "https://robros.careers.team/job-descriptions/pVEky370MB" },
+        { company: "Siemens Electronic Design Automation (Korea)", isNew: true, role: "Staff Software Engineer(Computational Graphics & 3D Rendering)", exp: "경력", region: "미표기", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/430452", site: "https://jobs.siemens.com/en_US/externaljobs/JobDetail/532193" },
+        { company: "섹타나인", isNew: true, role: "플랫폼·VAN 정산 운영 및 정산 기획 담당", exp: "신입", region: "서울 강남구", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431348", site: "https://careers.sangmidang.co.kr/ko/o/248527" },
+        { company: "Siemens Industry Software", isNew: true, role: "Structure Simulation Presales Intern", exp: "인턴", region: "서울 강남구", close: "채용 시 마감", src: "인디스워크", url: "https://inthiswork.com/archives/431601", site: "https://jobs.siemens.com/en_US/externaljobs/JobDetail/532765" },
       ];
 
       var pState = { q: "", filter: "전체", onlyNew: false, view: "list", calYear: null, calMonth: null, selectedDate: null };
