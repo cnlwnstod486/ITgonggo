@@ -333,15 +333,15 @@
           </button>
         </div>
         <p class="sub" id="subPublic">
-          수집 기준: <b>2026년 12월 29일(화) 07:44</b>
+          수집 기준: <b>2026년 12월 29일(화) 08:35</b>
         </p>
         <p class="sub" id="subPrivate" hidden>
-          수집 기준: <b>2026년 12월 29일(화) 07:44</b>
+          수집 기준: <b>2026년 12월 29일(화) 08:35</b>
         </p>
       </header>
 
       <div class="tabs" role="tablist" aria-label="공기업·사기업 탭">
-        <button type="button" class="tab-btn" id="tabPublic" role="tab" aria-selected="true">공기업<span class="tcount">86건</span></button>
+        <button type="button" class="tab-btn" id="tabPublic" role="tab" aria-selected="true">공기업<span class="tcount">91건</span></button>
         <button type="button" class="tab-btn" id="tabPrivate" role="tab" aria-selected="false">사기업<span class="tcount">568건</span></button>
       </div>
 
@@ -452,10 +452,10 @@
     </div>
 
     <script>
-      // 2026-12-29 07:44 KST 수집분. 마감 지난 공고는 렌더링 시점에 자동 제외.
+      // 2026-12-29 08:35 KST 수집분. 마감 지난 공고는 렌더링 시점에 자동 제외.
       // NEW 배지 관리 규칙: 새로 추가되는 공고 객체에만 isNew: true 를 붙인다.
       // 다음 업데이트에서는 기존 isNew: true 를 모두 제거하고, 그때 새로 추가되는 공고에만 붙인다.
-      // (현재 표시 중: 2026-12-29 07:44 저녁 업데이트 추가분)
+      // (현재 표시 중: 2026-12-29 08:35 공준모 재확인 추가분)
       var POSTINGS = [
         // ===== 공준모 정규직 캘린더(11/30~12/6) 추가분 6건 (2026-11-30 수집) =====
         // 마감 지난 건은 기존과 동일하게 렌더링 시 자동 제외. 달력에도 마감일 기준으로 표시됨.
@@ -591,12 +591,18 @@
         { company: "국방기술진흥연구소", role: "채용형인턴 — 연구01 인공지능공학 · 연구03 전기·전자·컴퓨터 · 연구05 전산학·컴퓨터공학 · 연구10 정보시스템 구축·운영 · 연구11 정보시스템 AI·데이터관리 (공고 전체 27명)", cat: "인턴", emp: "청년인턴(채용형)", headcount: "미표기", region: "서울·대전·경남", start: "2026-12-28", deadline: "2027-01-11", time: "15:00", src: "알리오", links: [ { label: "원문 공고 (알리오)", url: "https://job.alio.go.kr/recruitview.do?idx=308419" }, { label: "채용사이트", url: "https://krit.recruiter.co.kr/app/jobnotice/list" } ] },
         { company: "주택관리공단 경남지사", role: "채용형 인턴 행정직 3명", cat: "인턴", emp: "청년인턴(채용형)", headcount: "3명", region: "경남", start: "2026-12-24", deadline: "2026-12-31", time: null, src: "알리오", links: [ { label: "원문 공고 (알리오)", url: "https://job.alio.go.kr/recruitview.do?idx=308422" }, { label: "채용사이트", url: "https://www.kohom.or.kr/web/mainComm/HM005008005.do" } ] },
         // ===== 2026-12-29 아침 업데이트 추가분 — 공기업 신규 6건 =====
-        { company: "CBS", isNew: true, role: "방송기술 엔지니어 미표기 (0명 표기, 방송기술·AI 활용 우대)", cat: "통신", emp: "정규직", headcount: "미표기", region: "서울", start: "2026-12-24", deadline: "2027-01-07", time: "23:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2868126" }, { label: "채용사이트", url: "https://cbs.careerlink.kr/jobs" } ] },
-        { company: "충남대학교병원", isNew: true, role: "보건의료정보관리사(A) 1명 · 보건의료정보관리사(B) 1명", cat: "정보·통신", emp: "계약직", headcount: "2명", region: "대전", start: "2026-12-28", deadline: "2027-01-11", time: "17:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2869788" }, { label: "채용사이트", url: "https://cnuhinsa.recruiter.co.kr/career/apply" } ] },
-        { company: "정보통신기획평가원", isNew: true, role: "전문위원(정보보안전문가) 1명", cat: "보안", emp: "계약직", headcount: "1명", region: "대전", start: "2026-12-29", deadline: "2027-01-13", time: "17:00", src: "알리오", links: [ { label: "원문 공고 (알리오)", url: "https://job.alio.go.kr/recruitview.do?idx=308418" }, { label: "채용사이트", url: "https://recruit.incruit.com/iitp/" } ] },
-        { company: "한국장애인개발원", isNew: true, role: "체험형 청년인턴(장애인 제한경쟁) 행정 1명 (경상북도장애아동·발달장애인지원센터)", cat: "인턴", emp: "청년인턴(체험형)", headcount: "1명", region: "경북", start: "2026-12-29", deadline: "2027-01-12", time: "17:00", src: "알리오", links: [ { label: "원문 공고 (알리오)", url: "https://job.alio.go.kr/recruitview.do?idx=308398" }, { label: "채용사이트", url: "https://www.koddi.or.kr/bbs/notice01.jsp?brdType=NOT&brdTp=NOT02" } ] },
-        { company: "한국의약품안전관리원", isNew: true, role: "전산 1명 (일반직 5급, 의약품통합정보시스템 운영·유지관리, 공고 전체 2명)", cat: "전산", emp: "정규직", headcount: "1명", region: "경기 안양", start: "2026-12-28", deadline: "2027-01-11", time: "15:00", src: "알리오", links: [ { label: "원문 공고 (알리오)", url: "https://job.alio.go.kr/recruitview.do?idx=308431" }, { label: "채용사이트", url: "https://www.drugsafe.or.kr/iwt/ds/ko/bbs/EgovBbs.do?bbsId=BBSMSTR_000000000341" } ] },
-        { company: "울산과학기술원", isNew: true, role: "연구원(계약직) 인공지능 기반 제조 연구 1명 (기계공학과, 데이터 정리 보조)", cat: "AI·데이터", emp: "계약직", headcount: "1명", region: "울산", start: "2026-12-18", deadline: "2027-01-06", time: "23:59", src: "인디스워크", links: [ { label: "원문 공고 (인디스워크)", url: "https://inthiswork.com/archives/437292" }, { label: "채용사이트", url: "https://unistrecruit.fairy.im/announcement/detail/61" } ] },
+        { company: "CBS", role: "방송기술 엔지니어 미표기 (0명 표기, 방송기술·AI 활용 우대)", cat: "통신", emp: "정규직", headcount: "미표기", region: "서울", start: "2026-12-24", deadline: "2027-01-07", time: "23:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2868126" }, { label: "채용사이트", url: "https://cbs.careerlink.kr/jobs" } ] },
+        { company: "충남대학교병원", role: "보건의료정보관리사(A) 1명 · 보건의료정보관리사(B) 1명", cat: "정보·통신", emp: "계약직", headcount: "2명", region: "대전", start: "2026-12-28", deadline: "2027-01-11", time: "17:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/f-e/cafes/21737991/articles/2869788" }, { label: "채용사이트", url: "https://cnuhinsa.recruiter.co.kr/career/apply" } ] },
+        { company: "정보통신기획평가원", role: "전문위원(정보보안전문가) 1명", cat: "보안", emp: "계약직", headcount: "1명", region: "대전", start: "2026-12-29", deadline: "2027-01-13", time: "17:00", src: "알리오", links: [ { label: "원문 공고 (알리오)", url: "https://job.alio.go.kr/recruitview.do?idx=308418" }, { label: "채용사이트", url: "https://recruit.incruit.com/iitp/" } ] },
+        { company: "한국장애인개발원", role: "체험형 청년인턴(장애인 제한경쟁) 행정 1명 (경상북도장애아동·발달장애인지원센터)", cat: "인턴", emp: "청년인턴(체험형)", headcount: "1명", region: "경북", start: "2026-12-29", deadline: "2027-01-12", time: "17:00", src: "알리오", links: [ { label: "원문 공고 (알리오)", url: "https://job.alio.go.kr/recruitview.do?idx=308398" }, { label: "채용사이트", url: "https://www.koddi.or.kr/bbs/notice01.jsp?brdType=NOT&brdTp=NOT02" } ] },
+        { company: "한국의약품안전관리원", role: "전산 1명 (일반직 5급, 의약품통합정보시스템 운영·유지관리, 공고 전체 2명)", cat: "전산", emp: "정규직", headcount: "1명", region: "경기 안양", start: "2026-12-28", deadline: "2027-01-11", time: "15:00", src: "알리오", links: [ { label: "원문 공고 (알리오)", url: "https://job.alio.go.kr/recruitview.do?idx=308431" }, { label: "채용사이트", url: "https://www.drugsafe.or.kr/iwt/ds/ko/bbs/EgovBbs.do?bbsId=BBSMSTR_000000000341" } ] },
+        { company: "울산과학기술원", role: "연구원(계약직) 인공지능 기반 제조 연구 1명 (기계공학과, 데이터 정리 보조)", cat: "AI·데이터", emp: "계약직", headcount: "1명", region: "울산", start: "2026-12-18", deadline: "2027-01-06", time: "23:59", src: "인디스워크", links: [ { label: "원문 공고 (인디스워크)", url: "https://inthiswork.com/archives/437292" }, { label: "채용사이트", url: "https://unistrecruit.fairy.im/announcement/detail/61" } ] },
+        // ===== 2026-12-29 공준모 재확인 추가분 — 공기업 신규 5건 =====
+        { company: "한국항공우주연구원", isNew: true, role: "박사후연구원 A1 소프트웨어·전자통신·지상국 운영 3명 · A3 영상처리·분석 인공지능 1명 · A4 AI 기반 데이터 1명", cat: "AI·데이터", emp: "계약직(박사후연구원)", headcount: "5명", region: "대전", start: "2026-12-15", deadline: "2026-12-30", time: "14:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2865652" }, { label: "채용사이트", url: "https://kari.applyin.co.kr/" } ] },
+        { company: "스크립스코리아항체연구원", isNew: true, role: "AI 활용 항체 최적화 연구 1명 · AI 기반 바이오마커 발굴 및 치료기술개발 연구 1명", cat: "AI·데이터", emp: "정규직 연구원", headcount: "2명", region: "강원 춘천", start: "2026-12-18", deadline: "2026-12-31", time: "18:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2866703" }, { label: "채용사이트", url: "http://www.skai.or.kr/recruit" } ] },
+        { company: "한국생명공학연구원", isNew: true, role: "계약직연구원 국가통합 바이오 빅데이터 구축(데이터 분석·해석) 3명 · (유전체·멀티오믹스 품질 검증·관리) 3명 · 데이터베이스 운영 및 응용시스템 개발 1명 · 바이오 연구데이터 수집·가공 및 AI활용 데이터셋 구축 3명", cat: "AI·데이터", emp: "계약직연구원(신입)", headcount: "10명", region: "대전", start: "2026-12-18", deadline: "2027-01-04", time: "18:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2867019" }, { label: "채용사이트", url: "https://kribb.fairy.im" } ] },
+        { company: "동두천시", isNew: true, role: "재난안전상황실 전담 3명 (재난안전시스템·통신망 운영관리 포함)", cat: "통신", emp: "임기제(지방시간선택제임기제 마급)", headcount: "3명", region: "경기 동두천", start: "2027-01-04", deadline: "2027-01-06", time: null, src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2868712" }, { label: "채용사이트", url: "https://www.gojobs.go.kr/apmView.do?empmnsn=402951" } ] },
+        { company: "해양수산과학기술진흥원", isNew: true, role: "AI 응용제품 사업관리 1명 · AX 실증 사업관리 2명", cat: "AI·데이터", emp: "계약직(기간제근로자)", headcount: "3명", region: "서울 서초구", start: "2026-12-22", deadline: "2027-01-06", time: "12:00", src: "네이버 카페", links: [ { label: "원문 공고 (카페)", url: "https://cafe.naver.com/studentstudyhard/2868107" }, { label: "채용사이트", url: "https://kimst.recruiter.co.kr/appsite/company/index" } ] },
       ];
 
       var CATS = ["전체", "전산", "IT·개발", "AI·데이터", "보안", "정보·통신", "인턴"];
@@ -915,7 +921,7 @@
       // ===== 사기업 (링커리어 + 자소설) 2026-12-02 수집분 =====
       // 링커리어 마감일 있는 공고 34건: 상세 확인 (기업형태·자소서·접수기간 포함). 채용인원·사원수는 상세 페이지 미표기.
       // 자소설은 링커리어와 겹치지 않는 공고만 추가 (마감일 있는 10건 + 수시 6건).
-      // 사기업도 같은 NEW 규칙: 새로 추가된 공고에만 isNew: true (현재 표시 중: 2026-12-29 07:44 저녁 업데이트 추가분)
+      // 사기업도 같은 NEW 규칙: 새로 추가된 공고에만 isNew: true (현재 표시 중: 2026-12-29 08:35 공준모 재확인 추가분)
       var PRIVATE_DATED = [
         { company: "김앤장법률사무소", corp: "대기업", staff: "4,200명", role: "IT 부문 (개발, IT 지원, IT 운영, 정보보안)", exp: "신입·경력", essay: "1문항 (자유양식)", period: "2026.12.14 ~ 2027.01.04", deadline: "2027-01-04", region: "서울 종로구", src: "자소설", url: "https://jasoseol.com/recruit/107659" },
         { company: "ESTgames", corp: "중소기업", role: "MMORPG 콘텐츠 및 시스템 기획자", exp: "신입", essay: "미표기 (자유양식 이력서·포트폴리오 제출)", period: "2026.09.21 ~ 2026.12.31", deadline: "2026-12-31", region: "서울 서초구", url: "https://linkareer.com/activity/352148" },
@@ -1071,10 +1077,10 @@
         { company: "오픈엣지테크놀로지", corp: "중소기업", staff: "미표기", role: "[Network-on-Chip] Software Engineer", exp: "신입·경력", essay: "미표기", period: "2026.12.28 ~ 2027.03.28", deadline: "2027-03-28", region: "서울", src: "링커리어", url: "https://linkareer.com/activity/373929", site: "https://www.openedges.com/ko" },
         { company: "포티투닷", corp: "중소기업", staff: "미표기", role: "Driving AI Engineer (Auto-labeling)", exp: "신입·경력", essay: "미표기", period: "2026.12.28 ~ 2027.03.28", deadline: "2027-03-28", region: "경기", src: "링커리어", url: "https://linkareer.com/activity/373970", site: "https://42dot.ai/" },
         // ===== 2026-12-29 아침 업데이트 추가분 — 신규 4건 =====
-        { company: "일동제약", isNew: true, corp: "중견기업", staff: "미표기", role: "영업지원 시스템 운영·개발 (SFE·CRM, SAP)", exp: "신입", essay: "2문항", period: "2026.12.24 ~ 2027.01.04", deadline: "2027-01-04", region: "서울 서초구", src: "링커리어", url: "https://linkareer.com/activity/374051" },
-        { company: "태준제약", isNew: true, corp: "미표기", staff: "미표기", role: "IT팀 (보안 아키텍처·인프라·네트워크 보안 운영)", exp: "경력", essay: "미표기", period: "2026.12.29 ~ 2027.01.10", deadline: "2027-01-10", region: "서울", src: "인디스워크", url: "https://inthiswork.com/archives/437270", site: "https://only.recruiter.co.kr/app/jobnotice/list" },
-        { company: "정식품", isNew: true, corp: "중견기업", staff: "590명", role: "IT운영", exp: "신입", essay: "문항 수 미확인 (로그인 필요)", period: "2026.12.29 ~ 2027.01.04", deadline: "2027-01-04", region: "서울", src: "자소설", url: "https://jasoseol.com/recruit/107807", site: "https://vegemil.recruiter.co.kr/career/jobs/138541" },
-        { company: "NHN waplat", isNew: true, corp: "기타기업", staff: "미표기", role: "와플랫 서비스 백엔드 개발", exp: "경력", essay: "문항 수 미확인 (로그인 필요)", period: "2026.12.28 ~ 2027.01.31", deadline: "2027-01-31", region: "경기 성남시 분당구", src: "자소설", url: "https://jasoseol.com/recruit/107810", site: "https://careers.nhn.com" },
+        { company: "일동제약", corp: "중견기업", staff: "미표기", role: "영업지원 시스템 운영·개발 (SFE·CRM, SAP)", exp: "신입", essay: "2문항", period: "2026.12.24 ~ 2027.01.04", deadline: "2027-01-04", region: "서울 서초구", src: "링커리어", url: "https://linkareer.com/activity/374051" },
+        { company: "태준제약", corp: "미표기", staff: "미표기", role: "IT팀 (보안 아키텍처·인프라·네트워크 보안 운영)", exp: "경력", essay: "미표기", period: "2026.12.29 ~ 2027.01.10", deadline: "2027-01-10", region: "서울", src: "인디스워크", url: "https://inthiswork.com/archives/437270", site: "https://only.recruiter.co.kr/app/jobnotice/list" },
+        { company: "정식품", corp: "중견기업", staff: "590명", role: "IT운영", exp: "신입", essay: "문항 수 미확인 (로그인 필요)", period: "2026.12.29 ~ 2027.01.04", deadline: "2027-01-04", region: "서울", src: "자소설", url: "https://jasoseol.com/recruit/107807", site: "https://vegemil.recruiter.co.kr/career/jobs/138541" },
+        { company: "NHN waplat", corp: "기타기업", staff: "미표기", role: "와플랫 서비스 백엔드 개발", exp: "경력", essay: "문항 수 미확인 (로그인 필요)", period: "2026.12.28 ~ 2027.01.31", deadline: "2027-01-31", region: "경기 성남시 분당구", src: "자소설", url: "https://jasoseol.com/recruit/107810", site: "https://careers.nhn.com" },
       ];
 
       // 채용 시 마감/상시채용 68건: 목록 기준 (회사명·직무·신입/경력·지역·마감구분)
