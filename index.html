@@ -435,6 +435,14 @@ h1{font-size:28px}
 .meta{grid-template-columns:repeat(4,1fr)}
 .cal-cell{min-height:92px;padding:8px}
 }
+/* PC 2열 레이아웃 2026-12-30: 1024px 이상 카드 딱 두 열 */
+@media(min-width:1024px){
+.wrap{max-width:1280px;padding:36px 28px 80px}
+.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.card{min-width:0}
+.links a{flex:1 1 0;min-width:0}
+.detail-toggle{width:100%;min-width:0}
+}
 </style>
   </head>
   <body>
@@ -448,10 +456,10 @@ h1{font-size:28px}
           </button>
         </div>
         <p class="sub" id="subPublic">
-          수집 기준: <b>2026년 12월 30일(수) 13:20</b>
+          수집 기준: <b>2026년 12월 30일(수) 13:37</b>
         </p>
         <p class="sub" id="subPrivate" hidden>
-          수집 기준: <b>2026년 12월 30일(수) 13:20</b>
+          수집 기준: <b>2026년 12월 30일(수) 13:37</b>
         </p>
       </header>
 
