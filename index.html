@@ -403,6 +403,12 @@ h1{font-size:27px;line-height:1.3}
 .cal-legend{font-size:13.5px;line-height:1.6}
 footer{font-size:13.5px;line-height:1.65}
 @media(max-width:560px){h1{font-size:23px}.post-title{font-size:19.5px}.card{padding:20px 16px}.detail-box{padding:16px 14px}.detail-row{padding:13px 0}}
+/* 필기·지원자격·우대사항 접기 2026-12-30 */
+.detail-extra[hidden]{display:none}
+.detail-toggle{width:100%;min-height:52px;margin-top:14px;padding:14px 16px;border:1.5px solid var(--accent);border-radius:14px;background:var(--accent-soft);color:var(--accent-text);font-size:16px;font-weight:850;line-height:1.4;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.detail-toggle:active{transform:scale(.99)}
+.detail-toggle .chev{display:inline-block;margin-left:6px;transition:transform .2s ease}
+.detail-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
 </style>
   </head>
   <body>
@@ -416,10 +422,10 @@ footer{font-size:13.5px;line-height:1.65}
           </button>
         </div>
         <p class="sub" id="subPublic">
-          수집 기준: <b>2026년 12월 30일(수) 12:07</b>
+          수집 기준: <b>2026년 12월 30일(수) 12:11</b>
         </p>
         <p class="sub" id="subPrivate" hidden>
-          수집 기준: <b>2026년 12월 30일(수) 12:07</b>
+          수집 기준: <b>2026년 12월 30일(수) 12:11</b>
         </p>
       </header>
 
@@ -3402,15 +3408,15 @@ footer{font-size:13.5px;line-height:1.65}
       function detailRowsHTML(p) {
         var d = p.detail || {};
         var rows = [
-          ["채용형태·직급", d.emp || p.emp],
-          ["연봉·보수", d.pay || "원문 미기재"],
-          ["근무지", d.place || p.region || "미확인"],
-          ["필기", d.exam || "미확인"],
-          ["지원자격", d.qual || "미확인"],
-          ["우대·특이사항", d.pref || "미확인"]
+          ["채용형태·직급", d.emp || p.emp, false],
+          ["연봉·보수", d.pay || "원문 미기재", false],
+          ["근무지", d.place || p.region || "미확인", false],
+          ["필기", d.exam || "미확인", true],
+          ["지원자격", d.qual || "미확인", true],
+          ["우대·특이사항", d.pref || "미확인", true]
         ];
         return '<dl class="detail-rows">' + rows.map(function (r) {
-          return '<div class="detail-row"><dt>' + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+          return '<div class="detail-row' + (r[2] ? ' detail-extra" hidden' : "") + '"><dt>' + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>";
         }).join("") + "</dl>";
       }
       function roleSectionHTML(p, now, idx) {
@@ -3450,8 +3456,20 @@ footer{font-size:13.5px;line-height:1.65}
           '<span class="src-tag">' + esc(g.company) + "</span></div>" +
           '<h2 class="post-title">' + esc(title) + "</h2>" +
           '<p class="period">접수기간 ' + esc(period) + "</p>" +
-          '<div class="links">' + links + "</div>" + body + "</article>";
+          '<div class="links">' + links + "</div>" + body +
+          '<button type="button" class="detail-toggle" aria-expanded="false">필기·지원자격·우대사항 보기<span class="chev">▾</span></button>' +
+          "</article>";
       }
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest(".detail-toggle") : null;
+        if (!btn) return;
+        var card = btn.closest(".card");
+        if (!card) return;
+        var open = btn.getAttribute("aria-expanded") === "true";
+        card.querySelectorAll(".detail-extra").forEach(function (row) { row.hidden = open; });
+        btn.setAttribute("aria-expanded", String(!open));
+        btn.innerHTML = (open ? "필기·지원자격·우대사항 보기" : "필기·지원자격·우대사항 접기") + '<span class="chev">▾</span>';
+      });
 
       function getFiltered(now) {
         var allOpen = POSTINGS.filter(function (p) { return !isExpired(p, now); });
