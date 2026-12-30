@@ -443,6 +443,63 @@ h1{font-size:28px}
 .links a{flex:1 1 0;min-width:0}
 .detail-toggle{width:100%;min-width:0}
 }
+/* 채용 사이트식 리뉴얼 2026-12-30: 원티드·사람인·자소설·링커리어 참고 — 흰 배경, 정보 위계, D-day 강조 */
+:root{--bg:#f3f5f8;--surface:#fff;--surface-2:#f7f9fb;--ink:#191f28;--muted:#6b7684;--line:#e5e8eb;--accent:#0f766e;--accent-soft:#e6f4f1;--accent-text:#0b5f57;--chip:#eef1f4;--shadow:0 1px 2px rgba(25,31,40,.04),0 8px 24px rgba(25,31,40,.05)}
+body.tab-private{--bg:#f6f3ef;--surface:#fff;--surface-2:#faf6f0;--ink:#221a12;--muted:#7a6a58;--line:#ece2d4;--accent:#ea580c;--accent-soft:#fff1e6;--accent-text:#c2410c;--chip:#f3ece2;--shadow:0 1px 2px rgba(60,35,5,.04),0 8px 24px rgba(60,35,5,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#101418;--surface:#1a2027;--surface-2:#212932;--ink:#f2f4f6;--muted:#a7b0ba;--line:#2c353f;--accent:#2dd4bf;--accent-soft:#123331;--accent-text:#5eead4;--chip:#242d36}
+body.tab-private{--bg:#171310;--surface:#241c16;--surface-2:#2c221a;--ink:#f7efe4;--muted:#c4ae94;--line:#3d2f22;--accent:#fb923c;--accent-soft:#3a2812;--accent-text:#fdba74;--chip:#2e241b}}
+body{background:var(--bg)}
+header.top{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#0b3b4f));border-radius:24px;padding:26px 24px 22px;margin-bottom:16px;color:#fff;box-shadow:var(--shadow)}
+header.top h1{color:#fff;font-size:26px;margin:0}
+header.top .sub{color:rgba(255,255,255,.86);margin-top:10px;font-size:14px}
+header.top .sub b{color:#fff}
+.cal-btn{background:#fff;color:var(--accent-text);border:none;border-radius:999px;box-shadow:none}
+.cal-btn.is-active{background:rgba(255,255,255,.18);color:#fff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--chip);border-radius:999px;padding:4px;margin-bottom:14px}
+.tab-btn{background:transparent;border:none;border-radius:999px;color:var(--muted);font-weight:800;box-shadow:none}
+.tab-btn[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(25,31,40,.12)}
+.tcount{opacity:.65;font-weight:700;margin-left:6px;font-size:.86em}
+.toolbar{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.search-row input{background:var(--surface-2);border:1.5px solid transparent;border-radius:14px}
+.search-row input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.chip{background:var(--chip);border:1px solid transparent;color:var(--ink);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.src-links a{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(25,31,40,.11)}
+.card.urgent{border:1.5px solid var(--danger)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.co-line{display:flex;align-items:center;gap:10px;min-width:0}
+.co-avatar{flex-shrink:0;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900}
+.co-name{font-size:14.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.co-cat{font-size:12.5px;color:var(--muted);margin-top:1px}
+.badges{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.pill{padding:5px 10px;font-size:12.5px;background:var(--chip);color:var(--muted)}
+.pill.dday{background:var(--accent-soft);color:var(--accent-text);font-size:13px}
+.pill.urgent{background:var(--danger);color:#fff}
+.new-badge{background:#ffd60a;color:#1c1800;border-radius:999px;font-size:12px;padding:5px 9px;font-weight:900}
+.post-title{font-size:17.5px;font-weight:850;margin:16px 0 6px;line-height:1.45}
+.period{font-size:13.5px;color:var(--muted)}
+.period b{color:var(--accent-text)}
+.detail-box{background:var(--surface-2);border:none;border-radius:16px;padding:16px}
+.detail-num{background:var(--ink);color:var(--surface);border-radius:8px}
+.headcount-pill{background:var(--surface);border:1px solid var(--line);color:var(--accent-text)}
+.detail-row{border-top:1px solid var(--line)}
+.detail-row dt{color:var(--muted);font-weight:700}
+.links a{border-radius:13px;text-decoration:none;display:inline-flex;align-items:center}
+.links a.primary{background:var(--accent);border:1.5px solid var(--accent);color:#fff}
+.links a.ghost{background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+.detail-toggle{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:13px}
+.company{font-size:16px}
+.role{font-weight:800}
+.meta>div{background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.role-block{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.deadline-line{color:var(--muted)} .deadline-line b{color:var(--danger)}
+.group-title{margin-top:28px}
+.cal-card,.empty{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+footer{color:var(--muted)}
+@media(max-width:560px){header.top{padding:22px 18px 18px;border-radius:20px}header.top h1{font-size:19px;white-space:normal}.top-row{flex-wrap:nowrap}.cal-btn{padding:9px 12px;font-size:13.5px}.card{padding:18px}.co-avatar{width:36px;height:36px}}
+
 </style>
   </head>
   <body>
@@ -456,10 +513,10 @@ h1{font-size:28px}
           </button>
         </div>
         <p class="sub" id="subPublic">
-          수집 기준: <b>2026년 12월 30일(수) 13:37</b>
+          수집 기준: <b>2026년 12월 30일(수) 13:40</b>
         </p>
         <p class="sub" id="subPrivate" hidden>
-          수집 기준: <b>2026년 12월 30일(수) 13:37</b>
+          수집 기준: <b>2026년 12월 30일(수) 13:40</b>
         </p>
       </header>
 
@@ -3473,7 +3530,7 @@ h1{font-size:28px}
           if (d >= 0 && (minDiff === null || d < minDiff)) minDiff = d;
         });
         var badge = minDiff === null ? "" :
-          '<span class="pill' + (minDiff <= 3 ? " urgent" : "") + '">' + (minDiff === 0 ? "오늘 마감" : "D-" + minDiff) + "</span>";
+          '<span class="pill dday' + (minDiff <= 3 ? " urgent" : "") + '">' + (minDiff === 0 ? "오늘 마감" : "D-" + minDiff) + "</span>";
         var newBadge = g.roles.some(function (p) { return p.isNew; }) ? '<span class="new-badge">NEW</span>' : "";
         var first = g.roles[0];
         var title = (first.detail && first.detail.title) ? first.detail.title : first.role;
@@ -3485,9 +3542,9 @@ h1{font-size:28px}
         }).join("");
         var body = g.roles.map(function (p, i) { return roleSectionHTML(p, now, i); }).join("");
         return '<article class="card' + (isUrgent ? " urgent" : "") + '">' +
-          '<div class="card-top"><span style="display:flex;gap:6px;flex-wrap:wrap">' + badge + newBadge +
-          '<span class="pill src">' + esc(first.cat) + "</span></span>" +
-          '<span class="src-tag">' + esc(g.company) + "</span></div>" +
+          '<div class="card-top"><span class="co-line"><span class="co-avatar">' + esc((g.company || "?").charAt(0)) + '</span>' +
+          '<span><span class="co-name">' + esc(g.company) + '</span><div class="co-cat">' + esc(first.cat) + "</div></span></span>" +
+          '<span class="badges">' + newBadge + badge + "</span></div>" +
           '<h2 class="post-title">' + esc(title) + "</h2>" +
           '<p class="period">접수기간 ' + esc(period) + "</p>" +
           '<div class="links">' + links + "</div>" + body +
