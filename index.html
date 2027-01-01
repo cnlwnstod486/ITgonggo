@@ -704,15 +704,15 @@ header.top h1{font-size:20px}
           </button>
         </div>
         <p class="sub" id="subPublic">
-          수집 기준: <b>2027년 1월 1일(금) 09:08</b>
+          수집 기준: <b>2027년 1월 1일(금) 19:29</b>
         </p>
         <p class="sub" id="subPrivate" hidden>
-          수집 기준: <b>2027년 1월 1일(금) 09:08</b>
+          수집 기준: <b>2027년 1월 1일(금) 19:29</b>
         </p>
       </header>
 
       <div class="tabs" role="tablist" aria-label="공기업·사기업 탭">
-        <button type="button" class="tab-btn" id="tabPublic" role="tab" aria-selected="true">공기업<span class="tcount">92건</span></button>
+        <button type="button" class="tab-btn" id="tabPublic" role="tab" aria-selected="true">공기업<span class="tcount">93건</span></button>
         <button type="button" class="tab-btn" id="tabPrivate" role="tab" aria-selected="false">사기업<span class="tcount">594건</span></button>
       </div>
 
@@ -823,10 +823,10 @@ header.top h1{font-size:20px}
     </div>
 
     <script>
-      // 2027-01-01 09:08 KST 수집분. 마감 지난 공고는 렌더링 시점에 자동 제외.
+      // 2027-01-01 19:29 KST 수집분. 마감 지난 공고는 렌더링 시점에 자동 제외.
       // NEW 배지 관리 규칙: 새로 추가되는 공고 객체에만 isNew: true 를 붙인다.
       // 다음 업데이트에서는 기존 isNew: true 를 모두 제거하고, 그때 새로 추가되는 공고에만 붙인다.
-      // (현재 표시 중: 2027-01-01 09:08 아침 업데이트 추가분)
+      // (현재 표시 중: 2027-01-01 19:29 저녁 업데이트 추가분)
       var POSTINGS = [
  {
   "company": "기초과학연구원(IBS)",
@@ -3647,7 +3647,6 @@ header.top h1{font-size:20px}
   },
   "emp": "기간사업직(계약직) 연구직",
   "headcount": "1명",
-  "isNew": true,
   "links": [
    {
     "label": "원문 공고 (카페)",
@@ -3679,7 +3678,6 @@ header.top h1{font-size:20px}
   },
   "emp": "체험형 청년인턴(기간제)",
   "headcount": "미표기",
-  "isNew": true,
   "links": [
    {
     "label": "원문 공고 (알리오)",
@@ -3695,6 +3693,38 @@ header.top h1{font-size:20px}
   "src": "알리오",
   "start": "2027-01-01",
   "time": "23:59"
+ },
+ {
+  "cat": "전산·IT",
+  "company": "한국환경공단",
+  "deadline": "2027-01-15",
+  "detail": {
+   "emp": "기간제근로자 촉탁라급, 채용분야 환경·화학(화공)·정보기술·전기 총 5명(분야별 인원 미표기), 계약기간 채용일로부터 1년, 주5일 9~18시",
+   "exam": "없음. 서류전형(자격·우대·가점·자기소개서 종합평가, 3배수 이내)→면접전형→최종발표",
+   "pay": "월 2,641,160원(기준상여금·직무수당 등 포함)",
+   "place": "인천 서해구 본사(사업장대기처)",
+   "pref": "직무: IoT 활용 대기배출시설 관리시스템 운영·관리 지원 및 대기배출시설(저녹스) 검사지원, 시스템 데이터 관리·사업장 기술지원. 우대: 채용분야 관련 자격증, 운전면허. 접수: 이메일 접수",
+   "qual": "해당분야 기사자격증 소지자 또는 산업기사 취득 후 2년 이상 경력, 고졸 후 3년 이상 해당분야 경력, 해당분야 학사학위 소지자(졸업예정 포함) 또는 전문학사 졸업 후 2년 이상 경력 중 하나",
+   "title": "한국환경공단 대기환경사업단 사업장대기처 기간제근로자(촉탁라급) 채용공고"
+  },
+  "emp": "기간제근로자(촉탁라급)",
+  "headcount": "미표기",
+  "isNew": true,
+  "links": [
+   {
+    "label": "원문 공고 (카페)",
+    "url": "https://cafe.naver.com/f-e/cafes/21737991/articles/2871246"
+   },
+   {
+    "label": "채용사이트",
+    "url": "https://www.keco.or.kr/web/lay1/bbs/S1T1205C1207/A/22/list.do"
+   }
+  ],
+  "region": "인천 서해구",
+  "role": "기간제근로자(촉탁라급) 정보기술 분야 미표기 (환경·화학(화공)·정보기술·전기 총 5명)",
+  "src": "네이버 카페",
+  "start": "2026-12-31",
+  "time": "18:00"
  }
 ];
 
@@ -4038,7 +4068,7 @@ header.top h1{font-size:20px}
       // ===== 사기업 (링커리어 + 자소설) 2026-12-02 수집분 =====
       // 링커리어 마감일 있는 공고 34건: 상세 확인 (기업형태·자소서·접수기간 포함). 채용인원·사원수는 상세 페이지 미표기.
       // 자소설은 링커리어와 겹치지 않는 공고만 추가 (마감일 있는 10건 + 수시 6건).
-      // 사기업도 같은 NEW 규칙: 새로 추가된 공고에만 isNew: true (현재 표시 중: 2027-01-01 09:08 아침 업데이트 추가분)
+      // 사기업도 같은 NEW 규칙: 새로 추가된 공고에만 isNew: true (현재 표시 중: 2027-01-01 19:29 저녁 업데이트 추가분)
       var PRIVATE_DATED = [
         { company: "김앤장법률사무소", corp: "대기업", staff: "4,200명", role: "IT 부문 (개발, IT 지원, IT 운영, 정보보안)", exp: "신입·경력", essay: "1문항 (자유양식)", period: "2026.12.14 ~ 2027.01.04", deadline: "2027-01-04", region: "서울 종로구", src: "자소설", url: "https://jasoseol.com/recruit/107659" },
         { company: "펜타시큐리티", corp: "중소기업", role: "사이버보안 R&D 연구 담당자", exp: "신입", essay: "미표기", period: "2026.12.03 ~ 2027.01.29", deadline: "2027-01-29", region: "서울 영등포구", url: "https://linkareer.com/activity/368835", site: "https://www.pentasecurity.co.kr" },
@@ -4132,7 +4162,7 @@ header.top h1{font-size:20px}
         { company: "CJ메조미디어", role: "27년 신입사원 수시채용 — 백엔드 개발 · 서비스 기획 (인턴, 채용전제형)", exp: "인턴", corp: "대기업", staff: "미표기", essay: "문항 수 미확인 (로그인 필요)", region: "미표기", period: "2026.12.31 ~ 2027.01.11", deadline: "2027-01-11", src: "자소설", url: "https://jasoseol.com/recruit/107864", site: "https://recruit.cjmezzomedia.com/jobposition" },
         { company: "EY한영", role: "감사부문 포렌식팀 인턴(전환형)", exp: "인턴", corp: "외국계기업", staff: "약 3,500명", essay: "미표기", region: "서울 여의도", period: "~ 2027.01.10", deadline: "2027-01-10", src: "인디스워크", url: "https://inthiswork.com/archives/438213", site: "https://eycareers-kr.recruiter.co.kr/career/jobs/131142" },
         { company: "마이다스그룹", role: "HR 솔루션 공공 영업 담당자 (IT 솔루션 영업)", exp: "신입", corp: "기타기업", staff: "미표기", essay: "문항 수 미확인 (로그인 필요)", region: "미표기", period: "2026.12.23 ~ 2027.01.10", deadline: "2027-01-10", src: "자소설", url: "https://jasoseol.com/recruit/107833", site: "" },
-        { company: "트루엔", corp: "미표기", deadline: "2027-01-17", essay: "미표기", exp: "신입·경력", isNew: true, period: "~ 2027.01.17", region: "서울 구로구", role: "IoT 서버 개발(신입/경력)", site: "https://truen.ninehire.site/job_posting/wwVUsjps", src: "인디스워크", staff: "미표기", url: "https://inthiswork.com/archives/438268" },
+        { company: "트루엔", corp: "미표기", deadline: "2027-01-17", essay: "미표기", exp: "신입·경력", period: "~ 2027.01.17", region: "서울 구로구", role: "IoT 서버 개발(신입/경력)", site: "https://truen.ninehire.site/job_posting/wwVUsjps", src: "인디스워크", staff: "미표기", url: "https://inthiswork.com/archives/438268" },
       ];
 
       // 채용 시 마감/상시채용 68건: 목록 기준 (회사명·직무·신입/경력·지역·마감구분)
@@ -4637,7 +4667,7 @@ header.top h1{font-size:20px}
         { company: "이스트게임즈", role: "[ESTgames] MMORPG 온라인/모바일 게임 클라이언트 프로그래머 (C++, C#)", exp: "신입·경력", corp: "중소기업", staff: "미표기", essay: "미표기", region: "서울 서초구", close: "채용 시 마감", src: "링커리어", url: "https://linkareer.com/activity/374786", site: "https://www.estgames.co.kr/company" },
         { company: "이스트게임즈", role: "[ESTgames] 모바일 RTS 서버 프로그래머 (C#, Node.js)", exp: "신입", corp: "중소기업", staff: "미표기", essay: "미표기", region: "서울 서초구", close: "채용 시 마감", src: "링커리어", url: "https://linkareer.com/activity/374791", site: "https://www.estgames.co.kr/company" },
         { company: "이스트게임즈", role: "[ESTgames] MMORPG 콘텐츠 및 시스템 기획자", exp: "신입·경력", corp: "중소기업", staff: "미표기", essay: "미표기", region: "서울 서초구", close: "채용 시 마감", src: "링커리어", url: "https://linkareer.com/activity/374792", site: "https://www.estgames.co.kr/company" },
-        { close: "채용 시 마감", company: "Seoul Robotics", corp: "미표기", essay: "미표기", exp: "미표기", isNew: true, region: "미표기", role: "Systems Engineer – Robotics Platform", site: "https://job-boards.greenhouse.io/seoulrobotics/jobs/5522078008", src: "인디스워크", staff: "미표기", url: "https://inthiswork.com/archives/438224" },
+        { close: "채용 시 마감", company: "Seoul Robotics", corp: "미표기", essay: "미표기", exp: "미표기", region: "미표기", role: "Systems Engineer – Robotics Platform", site: "https://job-boards.greenhouse.io/seoulrobotics/jobs/5522078008", src: "인디스워크", staff: "미표기", url: "https://inthiswork.com/archives/438224" },
       ];
 
       var pState = { q: "", filter: "전체", onlyNew: false, view: "list", calYear: null, calMonth: null, selectedDate: null };
